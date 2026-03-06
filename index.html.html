@@ -1,0 +1,2857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
+<title>ModX Motors — Pakistan's #1 AR Car Modification Studio</title>
+<meta name="google-site-verification" content="4d4bee3726d8c5b7"/>
+<meta name="description" content="Pakistan ka #1 AR Car Modification Studio. Rims, Body Kits, Custom Paint, Performance Upgrades. Live AR Preview free! Call: 03047069960 — Haseeb Malik, ModX Motors."/>
+<meta name="keywords" content="car modification Pakistan, car modification Multan, rims Pakistan, body kit Pakistan, custom paint car, AR car modifier, ModX Motors"/>
+<meta property="og:title" content="ModX Motors — AR Car Modification Studio"/>
+<meta property="og:description" content="Pakistan ka #1 AR Car Modification Studio. Pehle dekho phir banwao! Free AR Preview."/>
+<meta property="og:url" content="https://modxmotors.netlify.app"/>
+<meta property="og:type" content="website"/>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;600;700&family=Barlow+Condensed:wght@300;400;600;700;900&family=Rajdhani:wght@400;600;700&family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+
+/* ════ SCREEN SYSTEM ════ */
+* { margin:0; padding:0; box-sizing:border-box; }
+
+#pg-home { display:block; }
+#pg-home.hidden { display:none; }
+#pg-app { display:none; overflow:hidden; height:100vh; }
+#pg-app.show { display:block; }
+
+/* ════ LOGIN MODAL ════ */
+#login-modal {
+  position:fixed; inset:0; z-index:9999;
+  background:rgba(0,0,0,0.92);
+  backdrop-filter:blur(8px);
+  display:none; align-items:center; justify-content:center; padding:16px;
+}
+#login-modal.show { display:flex; }
+.lm-card {
+  background:#0d0e1a; border:1px solid rgba(255,107,0,0.25);
+  border-radius:16px; padding:40px 36px; width:100%; max-width:400px;
+  position:relative; box-shadow:0 40px 80px rgba(0,0,0,0.7);
+}
+.lm-card::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:2px;
+  background:linear-gradient(90deg,transparent,#ff6b00,transparent);
+  border-radius:16px 16px 0 0;
+}
+.lm-logo { text-align:center; margin-bottom:24px; }
+.lm-logo-t { font-family:'Orbitron',sans-serif; font-size:1.7em; letter-spacing:4px; color:#ff6b00; display:block; }
+.lm-logo-s { font-size:0.68em; letter-spacing:3px; text-transform:uppercase; color:#9298b0; margin-top:3px; display:block; }
+.lm-line { width:50px; height:1px; background:linear-gradient(90deg,transparent,#ff6b00,transparent); margin:10px auto 0; }
+.lm-badge {
+  display:inline-flex; align-items:center; gap:5px;
+  background:rgba(255,107,0,0.08); border:1px solid rgba(255,107,0,0.2);
+  border-radius:20px; padding:4px 12px; font-size:0.63em; font-weight:700;
+  letter-spacing:2px; text-transform:uppercase; color:#ff6b00; margin-bottom:16px;
+}
+.lm-dot { width:5px; height:5px; background:#ff6b00; border-radius:50%; animation:ldot 1s infinite; }
+@keyframes ldot { 0%,100%{opacity:1} 50%{opacity:0.2} }
+.lm-title { font-size:0.8em; letter-spacing:3px; text-transform:uppercase; color:#9298b0; text-align:center; margin-bottom:20px; }
+.lm-err {
+  background:rgba(255,68,68,0.08); border:1px solid rgba(255,68,68,0.2);
+  border-radius:6px; padding:9px 13px; font-size:0.78em; color:#ff4444;
+  margin-bottom:13px; display:none; align-items:center; gap:7px;
+}
+.lm-err.show { display:flex; }
+.lm-field { margin-bottom:14px; }
+.lm-field label { display:block; font-size:0.63em; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:#6a6f88; margin-bottom:5px; }
+.lm-fw { position:relative; }
+.lm-fi { position:absolute; left:12px; top:50%; transform:translateY(-50%); font-size:0.9em; opacity:0.4; pointer-events:none; }
+.lm-fw input {
+  width:100%; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08);
+  border-radius:7px; padding:11px 13px 11px 38px; color:#f0f2f8;
+  font-family:'Inter',sans-serif; font-size:0.9em; outline:none; transition:all 0.2s;
+}
+.lm-fw input:focus { border-color:#ff6b00; background:rgba(255,107,0,0.04); }
+.lm-fw input::placeholder { color:#6a6f88; }
+.lm-fw input.err { border-color:#ff4444; }
+.lm-pw { position:absolute; right:10px; top:50%; transform:translateY(-50%); background:none; border:none; cursor:pointer; color:#6a6f88; font-size:0.9em; transition:color 0.2s; }
+.lm-pw:hover { color:#ff6b00; }
+.lm-btn {
+  width:100%; padding:13px; background:linear-gradient(135deg,#ff6b00,#cc4400);
+  color:#fff; border:none; border-radius:7px; font-family:'Rajdhani',sans-serif;
+  font-size:0.92em; font-weight:700; letter-spacing:3px; text-transform:uppercase;
+  cursor:pointer; transition:all 0.25s; margin-top:3px;
+}
+.lm-btn:hover { box-shadow:0 6px 25px rgba(255,107,0,0.4); transform:translateY(-1px); }
+.lm-btn:disabled { opacity:0.55; cursor:not-allowed; transform:none; box-shadow:none; }
+.lm-spin { display:inline-block; width:12px; height:12px; border:2px solid rgba(255,255,255,0.3); border-top-color:#fff; border-radius:50%; animation:lspin 0.8s linear infinite; margin-right:6px; vertical-align:middle; }
+@keyframes lspin { to{transform:rotate(360deg)} }
+.lm-close { position:absolute; top:14px; right:14px; background:none; border:none; color:#6a6f88; font-size:1.2em; cursor:pointer; transition:color 0.2s; line-height:1; }
+.lm-close:hover { color:#ff6b00; }
+.lm-footer { text-align:center; margin-top:18px; font-size:0.7em; color:#6a6f88; line-height:1.7; }
+.lm-footer a { color:#ff6b00; text-decoration:none; }
+
+/* Success flash */
+#lm-success { position:fixed; inset:0; z-index:10000; background:#05050a; display:none; flex-direction:column; align-items:center; justify-content:center; gap:14px; }
+#lm-success.show { display:flex; }
+.ls-icon { font-size:3em; animation:lpop 0.4s ease; }
+.ls-title { font-family:'Orbitron',sans-serif; font-size:1.6em; letter-spacing:4px; color:#00e676; }
+.ls-sub { color:#9298b0; font-size:0.82em; }
+.ls-bar { width:180px; height:3px; background:rgba(255,255,255,0.06); border-radius:3px; overflow:hidden; margin-top:5px; }
+.ls-fill { height:100%; background:#00e676; border-radius:3px; animation:lfill 1.8s ease forwards; }
+@keyframes lfill { from{width:0} to{width:100%} }
+@keyframes lpop { from{transform:scale(0);opacity:0} to{transform:scale(1);opacity:1} }
+
+/* ════ ADMIN PANEL ════ */
+#admin-panel { position:fixed; inset:0; z-index:9000; background:#05050a; overflow-y:auto; display:none; }
+#admin-panel.show { display:block; }
+.ap-nav { background:#08090f; border-bottom:1px solid rgba(255,107,0,0.15); padding:0 20px; display:flex; align-items:center; justify-content:space-between; height:54px; position:sticky; top:0; z-index:10; }
+.ap-logo { font-family:'Orbitron',sans-serif; font-size:1.05em; letter-spacing:3px; color:#ff6b00; }
+.ap-logo span { color:#f0f2f8; }
+.ap-badge { background:rgba(255,0,0,0.08); border:1px solid rgba(255,0,0,0.2); color:#ff5555; font-size:0.58em; letter-spacing:2px; padding:2px 8px; border-radius:3px; font-weight:700; }
+.ap-logout { background:rgba(255,68,68,0.07); border:1px solid rgba(255,68,68,0.18); color:#ff7777; padding:5px 13px; border-radius:4px; cursor:pointer; font-size:0.74em; font-weight:600; transition:all 0.2s; }
+.ap-logout:hover { background:rgba(255,68,68,0.15); }
+.ap-body { padding:22px; max-width:880px; margin:0 auto; }
+.ap-title { font-family:'Orbitron',sans-serif; font-size:1.4em; letter-spacing:3px; color:#f0f2f8; margin-bottom:4px; }
+.ap-sub { font-size:0.8em; color:#9298b0; margin-bottom:22px; }
+.ap-stats { display:grid; grid-template-columns:repeat(3,1fr); gap:11px; margin-bottom:20px; }
+.ap-stat { background:#0d0e1a; border:1px solid rgba(255,255,255,0.05); border-radius:8px; padding:16px; }
+.ap-sn { font-family:'Orbitron',sans-serif; font-size:1.9em; letter-spacing:2px; color:#ff6b00; display:block; }
+.ap-sl { font-size:0.62em; color:#6a6f88; letter-spacing:2px; text-transform:uppercase; }
+.ap-card { background:#0d0e1a; border:1px solid rgba(255,255,255,0.05); border-radius:10px; padding:22px; margin-bottom:16px; }
+.ap-ct { font-size:0.7em; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:#9298b0; margin-bottom:14px; display:flex; align-items:center; gap:7px; }
+.ap-ct::before { content:''; width:11px; height:1px; background:#ff6b00; }
+.ap-fr { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px; }
+.ap-fg label { display:block; font-size:0.6em; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:#6a6f88; margin-bottom:5px; }
+.ap-fg input { width:100%; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.07); border-radius:6px; padding:10px 12px; color:#f0f2f8; font-size:0.84em; font-family:'Inter',sans-serif; outline:none; transition:all 0.2s; }
+.ap-fg input:focus { border-color:#ff6b00; }
+.ap-fg input::placeholder { color:#6a6f88; }
+.ap-br { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+.ap-b { padding:8px 16px; border-radius:5px; font-size:0.76em; font-weight:700; letter-spacing:2px; text-transform:uppercase; cursor:pointer; border:none; transition:all 0.2s; white-space:nowrap; }
+.ap-b-or { background:#ff6b00; color:#fff; }
+.ap-b-or:hover { background:#ff9240; box-shadow:0 0 14px rgba(255,107,0,0.3); }
+.ap-b-gh { background:rgba(255,255,255,0.05); color:#9298b0; border:1px solid rgba(255,255,255,0.07); }
+.ap-b-gh:hover { color:#f0f2f8; }
+.ap-b-gn { background:rgba(0,230,118,0.1); color:#00e676; border:1px solid rgba(0,230,118,0.22); }
+.ap-msgbox { background:rgba(61,127,255,0.05); border:1px solid rgba(61,127,255,0.13); border-radius:6px; padding:13px; margin-top:13px; display:none; }
+.ap-msgbox.show { display:block; }
+.ap-mbt { font-size:0.63em; letter-spacing:2px; text-transform:uppercase; color:#3d7fff; margin-bottom:6px; font-weight:700; }
+.ap-msgbox textarea { width:100%; background:rgba(0,0,0,0.2); border:1px solid rgba(255,255,255,0.05); border-radius:5px; padding:8px; color:#9298b0; font-size:0.77em; font-family:'Inter',sans-serif; line-height:1.6; resize:none; outline:none; }
+.ap-tbl { width:100%; border-collapse:collapse; }
+.ap-tbl th { text-align:left; padding:7px 10px; font-size:0.6em; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:#6a6f88; border-bottom:1px solid rgba(255,255,255,0.05); }
+.ap-tbl td { padding:9px 10px; font-size:0.79em; border-bottom:1px solid rgba(255,255,255,0.025); color:#9298b0; vertical-align:middle; }
+.ap-tbl tr:last-child td { border-bottom:none; }
+.ap-tbl tr:hover td { background:rgba(255,255,255,0.01); }
+.ap-ec { color:#f0f2f8; font-weight:500; }
+.ap-pc { font-family:monospace; color:#ff9240; }
+.rb-c { display:inline-block; font-size:0.6em; letter-spacing:2px; text-transform:uppercase; font-weight:700; padding:2px 7px; border-radius:3px; background:rgba(0,230,118,0.07); border:1px solid rgba(0,230,118,0.18); color:#00e676; }
+.ap-del { background:rgba(255,68,68,0.07); border:1px solid rgba(255,68,68,0.15); color:#ff7777; padding:3px 9px; border-radius:3px; cursor:pointer; font-size:0.68em; font-weight:600; }
+.ap-cp { background:rgba(255,107,0,0.07); border:1px solid rgba(255,107,0,0.15); color:#ff6b00; padding:3px 9px; border-radius:3px; cursor:pointer; font-size:0.68em; font-weight:600; margin-right:4px; }
+.ap-empty { text-align:center; padding:28px; color:#6a6f88; font-size:0.8em; }
+.ap-note { background:rgba(255,107,0,0.05); border-left:3px solid #ff6b00; border-radius:0 5px 5px 0; padding:10px 12px; font-size:0.78em; color:#9298b0; margin-top:12px; line-height:1.75; }
+.ap-note strong { color:#f0f2f8; }
+pre.ap-pre { background:#080810; border:1px solid rgba(255,255,255,0.05); border-radius:6px; padding:11px; font-size:0.78em; color:#aad4ff; overflow-x:auto; line-height:1.65; margin:8px 0; }
+#ap-toast { position:fixed; bottom:16px; right:16px; z-index:99999; padding:9px 15px; border-radius:6px; font-size:0.79em; font-weight:600; display:flex; align-items:center; gap:6px; opacity:0; transform:translateY(10px); transition:all 0.3s; pointer-events:none; }
+#ap-toast.show { opacity:1; transform:translateY(0); }
+#ap-toast.ok { background:rgba(0,230,118,0.13); border:1px solid rgba(0,230,118,0.26); color:#00e676; }
+#ap-toast.er { background:rgba(255,68,68,0.1); border:1px solid rgba(255,68,68,0.25); color:#ff4444; }
+
+/* ════ MARKETING WEBSITE ════ */
+
+body { font-family:'Barlow',sans-serif; background:#050507; color:#f0f2f8; overflow-x:hidden; }
+:root {
+  --bg:#050507; --bg2:#090a10; --bg3:#0e1018;
+  --card:#0d0e18; --card2:#12141f;
+  --border:rgba(255,255,255,0.06); --border2:rgba(255,107,0,0.2);
+  --orange:#ff6b00; --orange2:#ff9240; --orange3:#ffb870;
+  --white:#f0f2f8; --muted:#6a6f88; --muted2:#9298b0;
+}
+
+:root{
+  --bg:#07080f;--bg2:#0d0e1a;--bg3:#111320;
+  --card:#131525;--card2:#181a2e;
+  --border:#1e2035;--border2:#2a2d50;
+  --accent:#ff6b00;--accent2:#ff9a3c;
+  --blue:#3d7fff;--cyan:#00d4ff;--green:#00e676;
+  --text:#e8eaf0;--muted:#5a5d7a;--muted2:#8890aa;
+  --glow:0 0 24px rgba(255,107,0,0.35);
+  --glowb:0 0 24px rgba(61,127,255,0.35);
+}
+
+body{
+  background:var(--bg);color:var(--text);
+  font-family:'Inter',sans-serif;
+  display:flex;flex-direction:column;
+}
+
+/* ── HEADER ── */
+.hdr{
+  flex-shrink:0;position:relative;z-index:50;
+  background:linear-gradient(135deg,#08090f 0%,#0e1020 50%,#08090f 100%);
+  border-bottom:2px solid rgba(255,107,0,0.35);
+  overflow:hidden;
+}
+/* Animated shimmer line */
+.hdr::after{
+  content:'';position:absolute;top:0;left:-100%;width:60%;height:2px;
+  background:linear-gradient(90deg,transparent,rgba(255,107,0,0.8),transparent);
+  animation:shimmer 3s ease-in-out infinite;
+}
+@keyframes shimmer{0%{left:-100%}100%{left:200%}}
+
+.hdr-top{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:10px 20px 6px;
+}
+.hdr-logo{
+  font-family:'Orbitron',monospace;font-size:1.15em;font-weight:900;
+  letter-spacing:5px;color:var(--accent);
+  display:flex;align-items:center;gap:10px;
+}
+.hdr-logo span{color:var(--text);}
+.hdr-badge{
+  font-family:'Rajdhani',sans-serif;font-size:0.65em;letter-spacing:3px;
+  background:rgba(255,107,0,0.12);border:1px solid rgba(255,107,0,0.4);
+  color:var(--accent);padding:3px 10px;border-radius:4px;
+}
+.hdr-tagline{
+  font-family:'Rajdhani',sans-serif;font-size:0.68em;
+  color:var(--muted);letter-spacing:3px;text-transform:uppercase;
+}
+
+/* Owner details bar */
+.owner-bar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:6px 20px 10px;
+  border-top:1px solid rgba(255,107,0,0.1);
+  flex-wrap:wrap;gap:8px;
+}
+.owner-info{
+  display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+}
+.owner-name-block{
+  display:flex;align-items:center;gap:8px;
+}
+.owner-avatar{
+  width:30px;height:30px;border-radius:50%;
+  background:linear-gradient(135deg,var(--accent),#cc4400);
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.82em;font-weight:900;color:#fff;
+  font-family:'Orbitron',monospace;flex-shrink:0;
+  border:1px solid rgba(255,107,0,0.5);
+}
+.owner-name{
+  font-family:'Rajdhani',sans-serif;font-size:0.95em;font-weight:700;
+  color:var(--text);letter-spacing:1px;
+}
+.owner-title{
+  font-size:0.62em;color:var(--accent);letter-spacing:2px;
+  text-transform:uppercase;
+}
+.owner-sep{width:1px;height:24px;background:var(--border2);flex-shrink:0;}
+.owner-contact-btns{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.oc-btn{
+  display:flex;align-items:center;gap:5px;
+  padding:5px 12px;border-radius:6px;
+  font-family:'Rajdhani',sans-serif;font-size:0.8em;font-weight:700;
+  letter-spacing:1px;text-decoration:none;cursor:pointer;border:none;
+  transition:all 0.2s;
+}
+.oc-btn-phone{
+  background:rgba(255,107,0,0.12);border:1px solid rgba(255,107,0,0.4);
+  color:var(--accent2);
+}
+.oc-btn-phone:hover{background:rgba(255,107,0,0.2);box-shadow:var(--glow);}
+.oc-btn-wa{
+  background:rgba(0,200,80,0.12);border:1px solid rgba(0,200,80,0.4);
+  color:#00e676;
+}
+.oc-btn-wa:hover{background:rgba(0,200,80,0.22);}
+.oc-btn-loc{
+  background:rgba(61,127,255,0.1);border:1px solid rgba(61,127,255,0.3);
+  color:var(--blue);
+}
+.oc-btn-loc:hover{background:rgba(61,127,255,0.2);}
+.hdr-status{
+  display:flex;align-items:center;gap:5px;
+  font-family:'Rajdhani',sans-serif;font-size:0.7em;letter-spacing:2px;
+  color:var(--green);
+}
+.hdr-dot{width:6px;height:6px;background:var(--green);border-radius:50%;animation:blink2 1.5s infinite;}
+@keyframes blink2{0%,100%{opacity:1;box-shadow:0 0 6px var(--green)}50%{opacity:0.4;box-shadow:none}}
+
+/* ── MAIN LAYOUT ── */
+.main-layout{
+  display:flex;flex:1;overflow:hidden;
+}
+
+/* ── LEFT SIDEBAR ── */
+.sidebar{
+  width:280px;min-width:280px;
+  background:var(--bg2);
+  border-right:1px solid var(--border);
+  display:flex;flex-direction:column;
+  overflow:hidden;flex-shrink:0;
+}
+.sidebar-tabs{
+  display:flex;background:var(--bg);
+  border-bottom:1px solid var(--border);
+  flex-shrink:0;overflow-x:auto;
+}
+.stab{
+  flex:1;padding:10px 4px;text-align:center;cursor:pointer;
+  font-size:0.62em;font-weight:700;letter-spacing:1px;
+  text-transform:uppercase;color:var(--muted);
+  border-bottom:2px solid transparent;transition:all 0.2s;
+  white-space:nowrap;min-width:44px;
+}
+.stab.active{color:var(--accent);border-bottom-color:var(--accent);background:rgba(255,107,0,0.06);}
+.stab:hover:not(.active){color:var(--muted2);}
+
+.spanel{display:none;flex-direction:column;flex:1;overflow-y:auto;padding:12px;}
+.spanel.active{display:flex;}
+.spanel::-webkit-scrollbar{width:3px;}
+.spanel::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px;}
+
+/* MOD OPTION ITEM */
+.mod-section-title{
+  font-family:'Rajdhani',sans-serif;font-size:0.72em;font-weight:700;
+  letter-spacing:3px;text-transform:uppercase;color:var(--muted);
+  margin:12px 0 8px;padding-bottom:5px;border-bottom:1px solid var(--border);
+}
+.mod-section-title:first-child{margin-top:0;}
+
+.mod-row{
+  display:grid;gap:6px;margin-bottom:6px;
+}
+.mod-row.cols2{grid-template-columns:1fr 1fr;}
+.mod-row.cols1{grid-template-columns:1fr;}
+
+.mopt{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:8px;padding:10px 10px;cursor:pointer;
+  transition:all 0.2s;position:relative;overflow:hidden;
+  display:flex;flex-direction:column;gap:2px;
+}
+.mopt::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:0;
+  background:rgba(255,107,0,0.08);transition:width 0.3s;
+}
+.mopt:hover::before{width:100%;}
+.mopt:hover{border-color:rgba(255,107,0,0.4);}
+.mopt.active{
+  border-color:var(--accent);background:rgba(255,107,0,0.08);
+  box-shadow:inset 0 0 0 1px rgba(255,107,0,0.2);
+}
+.mopt .mo-icon{font-size:1.2em;position:relative;z-index:1;}
+.mopt .mo-name{font-size:0.74em;font-weight:600;color:var(--text);position:relative;z-index:1;}
+.mopt.active .mo-name{color:var(--accent);}
+.mopt .mo-sub{font-size:0.64em;color:var(--muted);position:relative;z-index:1;}
+.mopt .mo-price{font-size:0.68em;color:var(--accent2);font-weight:600;position:relative;z-index:1;}
+.mopt .mo-tick{
+  position:absolute;top:6px;right:6px;
+  width:14px;height:14px;border-radius:50%;
+  background:var(--accent);font-size:0.55em;
+  display:none;align-items:center;justify-content:center;color:#fff;font-weight:900;
+}
+.mopt.active .mo-tick{display:flex;}
+
+/* COLOR SWATCHES */
+.color-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;}
+.csw{
+  width:28px;height:28px;border-radius:6px;cursor:pointer;
+  border:2px solid transparent;transition:all 0.2s;flex-shrink:0;
+}
+.csw:hover{transform:scale(1.15);}
+.csw.active{border-color:#fff;box-shadow:0 0 8px rgba(255,255,255,0.4);transform:scale(0.9);}
+
+.finish-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:10px;}
+.fin-btn{
+  padding:7px 4px;border-radius:6px;cursor:pointer;text-align:center;
+  font-size:0.64em;font-weight:700;letter-spacing:1px;
+  background:var(--card);color:var(--muted);border:1px solid var(--border);
+  transition:all 0.2s;
+}
+.fin-btn.active{background:var(--accent);color:#fff;border-color:var(--accent);}
+.custom-color-wrap{
+  display:flex;align-items:center;gap:8px;
+  background:var(--card);border:1px solid var(--border);
+  border-radius:8px;padding:8px 10px;margin-bottom:10px;
+}
+.custom-color-wrap label{font-size:0.72em;color:var(--muted2);}
+input[type=color]{width:32px;height:26px;border:none;background:none;cursor:pointer;border-radius:4px;}
+
+/* BUDGET */
+.budget-input-wrap{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:8px;padding:10px;margin-bottom:8px;
+}
+.budget-input-wrap label{font-size:0.68em;color:var(--muted);display:block;margin-bottom:6px;letter-spacing:2px;text-transform:uppercase;}
+.budget-input-wrap input{
+  width:100%;background:transparent;border:none;
+  color:var(--accent2);font-size:1.1em;font-weight:700;
+  font-family:'Orbitron',monospace;outline:none;
+}
+.quick-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:5px;margin-bottom:10px;}
+.qbtn{
+  padding:7px;border-radius:6px;cursor:pointer;text-align:center;
+  font-size:0.68em;font-weight:700;
+  background:var(--card);color:var(--muted2);border:1px solid var(--border);
+  transition:all 0.2s;
+}
+.qbtn:hover{background:var(--accent);color:#fff;border-color:var(--accent);}
+.pri-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:5px;margin-bottom:10px;}
+.pri-btn{
+  padding:7px;border-radius:6px;cursor:pointer;text-align:center;
+  font-size:0.64em;font-weight:700;
+  background:var(--card);color:var(--muted);border:1px solid var(--border);
+  transition:all 0.2s;
+}
+.pri-btn.active{background:var(--accent);color:#fff;border-color:var(--accent);}
+.calc-btn{
+  width:100%;background:linear-gradient(135deg,var(--accent),#cc4400);
+  color:#fff;border:none;border-radius:8px;padding:11px;
+  font-size:0.8em;font-weight:700;letter-spacing:2px;
+  text-transform:uppercase;cursor:pointer;margin-bottom:10px;
+  transition:all 0.2s;
+}
+.calc-btn:hover{box-shadow:var(--glow);}
+.b-result-item{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:7px 0;border-bottom:1px solid var(--border);font-size:0.76em;
+}
+.b-result-item:last-child{border-bottom:none;}
+.b-result-item span:first-child{color:var(--muted2);}
+.b-result-item span:last-child{color:var(--accent2);font-weight:600;}
+.budget-meter{height:5px;background:var(--border);border-radius:4px;overflow:hidden;margin:8px 0;}
+.budget-fill{height:100%;border-radius:4px;transition:width 0.5s;}
+
+/* TOTAL BAR in sidebar */
+.sidebar-total{
+  flex-shrink:0;
+  background:linear-gradient(90deg,rgba(255,107,0,0.12),rgba(255,107,0,0.06));
+  border-top:1px solid rgba(255,107,0,0.25);
+  padding:12px 14px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.st-label{font-size:0.62em;color:var(--muted);letter-spacing:2px;text-transform:uppercase;}
+.st-amount{font-family:'Orbitron',monospace;font-size:1.1em;font-weight:700;color:var(--accent);}
+
+/* ── CENTER STAGE ── */
+.stage-area{
+  flex:1;display:flex;flex-direction:column;overflow:hidden;
+  background:var(--bg);
+}
+
+/* Car selector bar */
+.car-selector{
+  flex-shrink:0;
+  background:var(--bg2);border-bottom:1px solid var(--border);
+  padding:10px 16px;
+  display:flex;align-items:center;gap:10px;overflow-x:auto;
+}
+.car-selector::-webkit-scrollbar{height:2px;}
+.car-selector::-webkit-scrollbar-thumb{background:var(--border2);}
+
+.csel-label{
+  font-size:0.64em;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  color:var(--muted);white-space:nowrap;flex-shrink:0;margin-right:6px;
+}
+.csel-divider{width:1px;height:28px;background:var(--border);flex-shrink:0;}
+
+.car-source-btn{
+  display:flex;align-items:center;gap:6px;
+  padding:7px 14px;border-radius:6px;cursor:pointer;
+  font-size:0.72em;font-weight:600;white-space:nowrap;
+  background:var(--card);border:1px solid var(--border);color:var(--muted2);
+  transition:all 0.2s;flex-shrink:0;
+}
+.car-source-btn:hover{border-color:rgba(255,107,0,0.5);color:var(--accent2);}
+.car-source-btn.active{
+  background:rgba(255,107,0,0.1);border-color:var(--accent);
+  color:var(--accent);
+}
+.car-source-btn .csb-icon{font-size:1.1em;}
+
+.sample-cars-row{
+  display:flex;gap:8px;flex-shrink:0;
+}
+.sample-car-btn{
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+  padding:6px 12px;border-radius:6px;cursor:pointer;
+  font-size:0.62em;font-weight:700;letter-spacing:1px;white-space:nowrap;
+  background:var(--card);border:1px solid var(--border);color:var(--muted);
+  transition:all 0.2s;flex-shrink:0;text-transform:uppercase;
+}
+.sample-car-btn:hover{border-color:rgba(61,127,255,0.5);color:var(--blue);}
+.sample-car-btn.active{
+  background:rgba(61,127,255,0.1);border-color:var(--blue);color:var(--blue);
+}
+.sample-car-btn .scb-icon{font-size:1.4em;}
+
+/* Canvas area */
+.canvas-wrap{
+  flex:1;position:relative;display:flex;align-items:center;justify-content:center;
+  overflow:hidden;background:radial-gradient(ellipse at center,#0d1020 0%,#07080f 70%);
+}
+/* Grid background */
+.canvas-wrap::before{
+  content:'';position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(61,127,255,0.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(61,127,255,0.04) 1px,transparent 1px);
+  background-size:40px 40px;
+  pointer-events:none;
+}
+#main-canvas{
+  display:block;position:relative;z-index:1;
+  max-width:100%;max-height:100%;
+  border-radius:4px;
+  cursor:crosshair;
+}
+
+/* AR overlay UI */
+.ar-hud{
+  position:absolute;inset:0;pointer-events:none;z-index:2;
+}
+.ar-corner{position:absolute;width:20px;height:20px;}
+.ar-corner.tl{top:12px;left:12px;border-top:2px solid rgba(255,107,0,0.6);border-left:2px solid rgba(255,107,0,0.6);}
+.ar-corner.tr{top:12px;right:12px;border-top:2px solid rgba(255,107,0,0.6);border-right:2px solid rgba(255,107,0,0.6);}
+.ar-corner.bl{bottom:12px;left:12px;border-bottom:2px solid rgba(255,107,0,0.6);border-left:2px solid rgba(255,107,0,0.6);}
+.ar-corner.br{bottom:12px;right:12px;border-bottom:2px solid rgba(255,107,0,0.6);border-right:2px solid rgba(255,107,0,0.6);}
+
+.ar-status{
+  position:absolute;top:12px;left:50%;transform:translateX(-50%);
+  background:rgba(7,8,15,0.85);border:1px solid rgba(255,107,0,0.4);
+  border-radius:20px;padding:4px 14px;
+  font-family:'Rajdhani',sans-serif;font-size:0.7em;font-weight:700;
+  letter-spacing:3px;color:var(--accent);
+  display:flex;align-items:center;gap:6px;
+}
+.ar-dot{width:6px;height:6px;background:var(--accent);border-radius:50%;animation:blink 1s infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.2}}
+
+.ar-scanline{
+  position:absolute;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(255,107,0,0.3),transparent);
+  animation:scan 4s linear infinite;pointer-events:none;
+}
+@keyframes scan{from{top:0%}to{top:100%}}
+
+/* Mod tags */
+.mod-tags{
+  position:absolute;bottom:12px;left:50%;transform:translateX(-50%);
+  display:flex;flex-wrap:wrap;gap:4px;justify-content:center;
+  max-width:90%;pointer-events:none;
+}
+.mod-tag{
+  background:rgba(7,8,15,0.85);border:1px solid rgba(255,107,0,0.4);
+  border-radius:4px;padding:2px 8px;
+  font-size:0.6em;font-weight:700;letter-spacing:1px;color:var(--accent);
+  font-family:'Rajdhani',sans-serif;text-transform:uppercase;
+}
+
+/* Camera controls */
+.cam-controls{
+  position:absolute;bottom:12px;right:12px;
+  display:flex;gap:6px;pointer-events:all;z-index:3;
+}
+.cam-btn{
+  padding:6px 12px;border-radius:6px;cursor:pointer;
+  font-size:0.68em;font-weight:700;border:none;
+}
+.cam-stop{background:rgba(200,0,0,0.8);color:#fff;}
+.cam-capture{background:rgba(255,107,0,0.85);color:#fff;}
+
+/* Position anchor controls */
+.anchor-controls{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  background:rgba(7,8,15,0.9);border:1px solid var(--border2);
+  border-radius:10px;padding:14px 18px;z-index:10;
+  text-align:center;display:none;max-width:220px;
+}
+.anchor-controls p{font-size:0.75em;color:var(--muted2);margin-bottom:10px;line-height:1.5;}
+.anchor-done{
+  background:var(--accent);color:#fff;border:none;
+  border-radius:6px;padding:8px 20px;font-size:0.75em;font-weight:700;cursor:pointer;
+}
+
+/* RIGHT PANEL - Summary */
+.right-panel{
+  width:220px;min-width:220px;
+  background:var(--bg2);
+  border-left:1px solid var(--border);
+  display:flex;flex-direction:column;
+  overflow:hidden;flex-shrink:0;
+}
+.rp-header{
+  padding:12px 14px 10px;
+  border-bottom:1px solid var(--border);flex-shrink:0;
+}
+.rp-title{
+  font-family:'Rajdhani',sans-serif;font-size:0.72em;font-weight:700;
+  letter-spacing:3px;text-transform:uppercase;color:var(--muted);
+}
+.rp-scroll{flex:1;overflow-y:auto;padding:10px 14px;}
+.rp-scroll::-webkit-scrollbar{width:3px;}
+.rp-scroll::-webkit-scrollbar-thumb{background:var(--border2);}
+
+.summary-item{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:7px 0;border-bottom:1px solid var(--border);
+}
+.summary-item:last-child{border-bottom:none;}
+.si-name{font-size:0.72em;color:var(--muted2);}
+.si-price{font-size:0.72em;font-weight:700;color:var(--accent2);}
+
+.rp-total-box{
+  flex-shrink:0;padding:12px 14px;
+  border-top:1px solid var(--border2);
+  background:rgba(255,107,0,0.06);
+}
+.rp-total-label{font-size:0.62em;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:4px;}
+.rp-total-num{
+  font-family:'Orbitron',monospace;font-size:1.25em;font-weight:700;color:var(--accent);
+}
+.rp-order-btn{
+  width:100%;background:linear-gradient(135deg,var(--accent),#cc4400);
+  color:#fff;border:none;border-radius:8px;padding:10px;
+  font-family:'Rajdhani',sans-serif;font-size:0.82em;font-weight:700;
+  letter-spacing:2px;text-transform:uppercase;cursor:pointer;
+  margin-top:10px;transition:all 0.2s;
+}
+.rp-order-btn:hover{box-shadow:var(--glow);}
+.rp-reset-btn{
+  width:100%;background:transparent;color:var(--muted);
+  border:1px solid var(--border2);border-radius:8px;padding:7px;
+  font-size:0.72em;font-weight:600;cursor:pointer;margin-top:6px;
+  transition:all 0.2s;
+}
+.rp-reset-btn:hover{color:var(--text);border-color:var(--muted);}
+
+/* ── BOTTOM BAR (mobile hint) ── */
+.bottom-bar{
+  display:none;
+  flex-shrink:0;background:var(--bg2);
+  border-top:1px solid var(--border);
+  padding:8px 12px;
+  align-items:center;justify-content:space-between;
+}
+
+/* ══════════════════════════
+   RESPONSIVE — MOBILE
+══════════════════════════ */
+@media(max-width:900px){
+  html,body{overflow:auto;height:auto;}
+  .main-layout{flex-direction:column;overflow:visible;height:auto;}
+  .sidebar{
+    width:100%;min-width:0;max-height:none;border-right:none;
+    border-bottom:1px solid var(--border);order:2;
+  }
+  .stage-area{order:1;min-height:300px;height:auto;}
+  .canvas-wrap{min-height:260px;height:260px;}
+  .right-panel{
+    width:100%;min-width:0;border-left:none;
+    border-top:1px solid var(--border);order:3;
+  }
+  .rp-scroll{max-height:180px;}
+  .hdr-contact{display:none;}
+  .bottom-bar{display:flex;}
+}
+
+/* ── MISC ── */
+input[type=number]{
+  background:transparent;border:none;outline:none;
+  color:var(--accent2);width:100%;
+  font-family:'Orbitron',monospace;font-size:1em;font-weight:700;
+}
+.tip-note{
+  background:rgba(61,127,255,0.08);border-left:2px solid var(--blue);
+  border-radius:4px;padding:8px 10px;font-size:0.7em;color:var(--muted2);
+  line-height:1.6;margin-bottom:10px;
+}
+
+
+/* ════ WEBSITE SECTIONS ════ */
+.site-nav { position:fixed; top:0; left:0; right:0; z-index:100; padding:0 5%; display:flex; align-items:center; justify-content:space-between; height:68px; background:linear-gradient(180deg,rgba(5,5,7,0.98) 0%,rgba(5,5,7,0) 100%); backdrop-filter:blur(12px); border-bottom:1px solid rgba(255,107,0,0.08); transition:all 0.4s; }
+.site-nav.scrolled { background:rgba(5,5,7,0.97); border-bottom-color:rgba(255,107,0,0.15); }
+.snav-logo { font-family:'Bebas Neue',sans-serif; font-size:1.7em; letter-spacing:4px; color:#ff6b00; display:flex; align-items:center; gap:8px; text-decoration:none; }
+.snav-logo span { color:#f0f2f8; }
+.snav-dot { width:6px; height:6px; border-radius:50%; background:#ff6b00; animation:pulse 2s infinite; }
+@keyframes pulse { 0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(255,107,0,0.4)} 50%{box-shadow:0 0 0 8px rgba(255,107,0,0)} }
+.snav-links { display:flex; align-items:center; gap:2px; }
+.snav-link { padding:8px 14px; font-family:'Barlow Condensed',sans-serif; font-size:0.82em; font-weight:600; letter-spacing:2px; text-transform:uppercase; color:#9298b0; text-decoration:none; transition:color 0.2s; }
+.snav-link:hover { color:#f0f2f8; }
+.snav-cta { padding:9px 20px; background:#ff6b00; color:#fff; font-family:'Barlow Condensed',sans-serif; font-size:0.82em; font-weight:700; letter-spacing:2px; text-transform:uppercase; text-decoration:none; border-radius:4px; transition:all 0.25s; cursor:pointer; border:none; box-shadow:0 0 20px rgba(255,107,0,0.3); }
+.snav-cta:hover { background:#ff9240; box-shadow:0 0 30px rgba(255,107,0,0.5); transform:translateY(-1px); }
+
+.hero { min-height:100vh; display:flex; align-items:center; position:relative; overflow:hidden; }
+.hero-grid { position:absolute; inset:0; background-image:linear-gradient(rgba(255,107,0,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,107,0,0.04) 1px,transparent 1px); background-size:60px 60px; mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black 40%,transparent 100%); animation:gridMove 20s linear infinite; }
+@keyframes gridMove { from{background-position:0 0} to{background-position:60px 60px} }
+.hero-orb { position:absolute; border-radius:50%; filter:blur(100px); }
+.hero-orb.o1 { width:500px; height:500px; background:rgba(255,107,0,0.08); top:-15%; right:-5%; animation:orbFloat 8s ease-in-out infinite; }
+.hero-orb.o2 { width:300px; height:300px; background:rgba(255,100,0,0.05); bottom:10%; left:-5%; animation:orbFloat 10s ease-in-out infinite reverse; }
+@keyframes orbFloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-30px)} }
+.hero-content { position:relative; z-index:2; padding:0 5%; max-width:1200px; margin:0 auto; width:100%; padding-top:100px; }
+.hero-eyebrow { display:inline-flex; align-items:center; gap:8px; font-family:'Barlow Condensed',sans-serif; font-size:0.75em; font-weight:600; letter-spacing:4px; text-transform:uppercase; color:#ff6b00; background:rgba(255,107,0,0.08); border:1px solid rgba(255,107,0,0.2); padding:6px 14px; border-radius:2px; margin-bottom:22px; }
+.hero-title { font-family:'Bebas Neue',sans-serif; font-size:clamp(3.5em,7vw,7em); line-height:0.92; letter-spacing:2px; margin-bottom:20px; }
+.hero-title .l1 { color:#f0f2f8; display:block; }
+.hero-title .l2 { color:transparent; -webkit-text-stroke:2px #ff6b00; display:block; }
+.hero-title .l3 { color:#ff6b00; display:block; }
+.hero-sub { font-size:1.02em; font-weight:300; color:#9298b0; line-height:1.7; max-width:480px; margin-bottom:32px; }
+.hero-sub strong { color:#f0f2f8; font-weight:600; }
+.hero-btns { display:flex; gap:13px; flex-wrap:wrap; margin-bottom:44px; }
+.btn-primary { padding:14px 30px; background:#ff6b00; color:#fff; font-family:'Barlow Condensed',sans-serif; font-size:0.88em; font-weight:700; letter-spacing:3px; text-transform:uppercase; text-decoration:none; border-radius:3px; transition:all 0.25s; box-shadow:0 0 25px rgba(255,107,0,0.35); display:inline-flex; align-items:center; gap:7px; cursor:pointer; border:none; }
+.btn-primary:hover { background:#ff9240; transform:translateY(-2px); box-shadow:0 8px 35px rgba(255,107,0,0.5); }
+.btn-secondary { padding:13px 30px; background:transparent; color:#f0f2f8; font-family:'Barlow Condensed',sans-serif; font-size:0.88em; font-weight:700; letter-spacing:3px; text-transform:uppercase; text-decoration:none; border-radius:3px; border:1px solid rgba(255,255,255,0.15); transition:all 0.25s; display:inline-flex; align-items:center; gap:7px; cursor:pointer; }
+.btn-secondary:hover { border-color:#ff6b00; color:#ff6b00; transform:translateY(-2px); }
+.hero-stats { display:flex; gap:28px; padding-top:28px; border-top:1px solid rgba(255,255,255,0.06); }
+.hst-n { font-family:'Bebas Neue',sans-serif; font-size:2em; color:#ff6b00; letter-spacing:2px; display:block; }
+.hst-l { font-size:0.72em; color:#6a6f88; letter-spacing:2px; text-transform:uppercase; }
+
+.marquee-bar { background:#ff6b00; padding:11px 0; overflow:hidden; }
+.mq-track { display:flex; animation:mqMove 22s linear infinite; width:max-content; }
+.mq-item { font-family:'Bebas Neue',sans-serif; font-size:0.95em; letter-spacing:3px; color:rgba(0,0,0,0.75); padding:0 28px; display:flex; align-items:center; gap:14px; white-space:nowrap; }
+.mq-item::after { content:'◆'; font-size:0.55em; opacity:0.5; }
+@keyframes mqMove { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+.sec { padding:90px 5%; }
+.sec-in { max-width:1200px; margin:0 auto; }
+.sec-ey { font-family:'Barlow Condensed',sans-serif; font-size:0.72em; font-weight:600; letter-spacing:4px; text-transform:uppercase; color:#ff6b00; margin-bottom:11px; display:flex; align-items:center; gap:9px; }
+.sec-ey::before { content:''; width:22px; height:1px; background:#ff6b00; }
+.sec-title { font-family:'Bebas Neue',sans-serif; font-size:clamp(2.4em,4.5vw,3.8em); line-height:1; letter-spacing:2px; margin-bottom:14px; }
+.sec-sub { font-size:0.95em; color:#9298b0; line-height:1.7; max-width:500px; font-weight:300; }
+
+.hiw-bg { background:#090a10; }
+.hiw-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.04); border-radius:11px; overflow:hidden; margin-top:50px; }
+.hiw-card { background:#0d0e18; padding:32px 24px; position:relative; overflow:hidden; transition:background 0.3s; }
+.hiw-card:hover { background:#12141f; }
+.hiw-card::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg,transparent,#ff6b00,transparent); opacity:0; transition:opacity 0.3s; }
+.hiw-card:hover::before { opacity:1; }
+.hiw-n { font-family:'Bebas Neue',sans-serif; font-size:4.5em; color:rgba(255,107,0,0.06); position:absolute; top:8px; right:16px; line-height:1; }
+.hiw-icon { font-size:1.8em; margin-bottom:14px; display:block; }
+.hiw-card h3 { font-family:'Barlow Condensed',sans-serif; font-size:1.1em; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#f0f2f8; margin-bottom:9px; }
+.hiw-card p { font-size:0.84em; color:#9298b0; line-height:1.65; font-weight:300; }
+
+.svc-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:50px; }
+.svc-card { background:#0d0e18; border:1px solid rgba(255,255,255,0.06); border-radius:9px; padding:26px; transition:all 0.3s; }
+.svc-card:hover { transform:translateY(-4px); border-color:rgba(255,107,0,0.25); box-shadow:0 20px 40px rgba(0,0,0,0.25); }
+.svc-ic { width:46px; height:46px; border-radius:9px; background:rgba(255,107,0,0.1); border:1px solid rgba(255,107,0,0.2); display:flex; align-items:center; justify-content:center; font-size:1.3em; margin-bottom:16px; }
+.svc-card h3 { font-family:'Barlow Condensed',sans-serif; font-size:1em; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#f0f2f8; margin-bottom:9px; }
+.svc-card p { font-size:0.82em; color:#9298b0; line-height:1.6; font-weight:300; }
+.svc-price { margin-top:16px; padding-top:12px; border-top:1px solid rgba(255,255,255,0.06); font-family:'Barlow Condensed',sans-serif; font-size:0.72em; letter-spacing:2px; text-transform:uppercase; color:#ff6b00; font-weight:600; }
+
+.owner-sec { background:#090a10; }
+.owner-grid { display:grid; grid-template-columns:340px 1fr; gap:70px; align-items:center; }
+.owner-card { background:#0d0e18; border:1px solid rgba(255,107,0,0.15); border-radius:14px; padding:36px; text-align:center; }
+.owner-av { width:80px; height:80px; border-radius:50%; background:linear-gradient(135deg,#ff6b00,#cc4400); display:flex; align-items:center; justify-content:center; font-family:'Bebas Neue',sans-serif; font-size:2em; letter-spacing:3px; color:#fff; margin:0 auto 14px; border:3px solid rgba(255,107,0,0.3); box-shadow:0 0 35px rgba(255,107,0,0.2); }
+.owner-name { font-family:'Bebas Neue',sans-serif; font-size:1.8em; letter-spacing:3px; color:#f0f2f8; margin-bottom:3px; }
+.owner-role { font-size:0.72em; letter-spacing:3px; text-transform:uppercase; color:#ff6b00; margin-bottom:18px; }
+.owner-div { height:1px; background:rgba(255,255,255,0.06); margin:16px 0; }
+.oc-list { display:flex; flex-direction:column; gap:9px; }
+.oc-item { display:flex; align-items:center; gap:9px; padding:9px 12px; background:rgba(255,107,0,0.05); border:1px solid rgba(255,107,0,0.11); border-radius:5px; text-decoration:none; color:#f0f2f8; transition:all 0.2s; }
+.oc-item:hover { background:rgba(255,107,0,0.1); border-color:rgba(255,107,0,0.25); }
+.oc-lbl { font-size:0.62em; color:#6a6f88; letter-spacing:2px; text-transform:uppercase; text-align:left; }
+.oc-val { font-size:0.82em; font-weight:600; text-align:left; }
+.about-desc { font-size:0.93em; color:#9298b0; line-height:1.8; font-weight:300; margin-bottom:20px; }
+.about-desc strong { color:#f0f2f8; font-weight:600; }
+.about-badges { display:flex; flex-wrap:wrap; gap:7px; margin-bottom:26px; }
+.abadge { padding:5px 12px; border-radius:3px; background:rgba(255,107,0,0.08); border:1px solid rgba(255,107,0,0.17); font-family:'Barlow Condensed',sans-serif; font-size:0.7em; letter-spacing:2px; text-transform:uppercase; color:#ff6b00; }
+
+.cta-sec { background:linear-gradient(135deg,#120a02 0%,#0a0c18 50%,#120a02 100%); border-top:1px solid rgba(255,107,0,0.1); border-bottom:1px solid rgba(255,107,0,0.1); text-align:center; padding:75px 5%; position:relative; overflow:hidden; }
+.cta-sec::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse 60% 80% at 50% 50%,rgba(255,107,0,0.05),transparent); }
+
+footer { background:#090a10; border-top:1px solid rgba(255,255,255,0.04); padding:50px 5% 26px; }
+.footer-grid { display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:44px; margin-bottom:44px; max-width:1200px; margin:0 auto 44px; }
+.footer-logo { font-family:'Bebas Neue',sans-serif; font-size:1.8em; letter-spacing:4px; color:#ff6b00; display:block; margin-bottom:11px; }
+.footer-brand p { font-size:0.8em; color:#6a6f88; line-height:1.7; font-weight:300; max-width:240px; }
+.footer-soc { display:flex; gap:7px; margin-top:18px; }
+.fsoc { width:32px; height:32px; border-radius:5px; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.06); display:flex; align-items:center; justify-content:center; font-size:0.82em; cursor:pointer; transition:all 0.2s; text-decoration:none; }
+.fsoc:hover { background:rgba(255,107,0,0.1); border-color:rgba(255,107,0,0.25); }
+.footer-col h4 { font-family:'Barlow Condensed',sans-serif; font-size:0.7em; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:#f0f2f8; margin-bottom:16px; }
+.footer-col ul { list-style:none; display:flex; flex-direction:column; gap:8px; }
+.footer-col ul li a { font-size:0.79em; color:#6a6f88; text-decoration:none; transition:color 0.2s; display:flex; align-items:center; gap:5px; }
+.footer-col ul li a:hover { color:#ff6b00; }
+.footer-bot { max-width:1200px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; padding-top:22px; border-top:1px solid rgba(255,255,255,0.04); flex-wrap:wrap; gap:9px; }
+.footer-copy { font-size:0.76em; color:#6a6f88; }
+.footer-copy strong { color:#ff6b00; }
+
+.sticky-wa { position:fixed; bottom:18px; right:18px; z-index:200; background:#25d366; color:#fff; width:52px; height:52px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1.35em; cursor:pointer; text-decoration:none; box-shadow:0 4px 18px rgba(37,211,102,0.5); animation:waPulse 2s infinite; }
+@keyframes waPulse { 0%,100%{box-shadow:0 4px 18px rgba(37,211,102,0.5)} 50%{box-shadow:0 4px 35px rgba(37,211,102,0.8)} }
+
+.reveal { opacity:0; transform:translateY(28px); transition:opacity 0.65s ease,transform 0.65s ease; }
+.reveal.visible { opacity:1; transform:translateY(0); }
+.reveal.d1{transition-delay:0.1s} .reveal.d2{transition-delay:0.2s} .reveal.d3{transition-delay:0.3s}
+
+@media(max-width:1024px){.hiw-grid{grid-template-columns:repeat(2,1fr)}.svc-grid{grid-template-columns:repeat(2,1fr)}.owner-grid{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.snav-links{display:none}.sec{padding:60px 4%}.hiw-grid,.svc-grid{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr}.hero-stats{gap:18px}}
+</style>
+</head>
+<body>
+
+<!-- Success Flash -->
+<div id="lm-success">
+  <div class="ls-icon">🔓</div>
+  <div class="ls-title">ACCESS GRANTED</div>
+  <div class="ls-sub" id="ls-sub-text">Loading...</div>
+  <div class="ls-bar"><div class="ls-fill"></div></div>
+</div>
+
+<!-- Login Modal -->
+<div id="login-modal">
+  <div class="lm-card">
+    <button class="lm-close" onclick="closeLogin()">✕</button>
+    <div class="lm-logo">
+      <span class="lm-logo-t">MODX.MOTORS</span>
+      <span class="lm-logo-s">AR Modification Studio</span>
+      <div class="lm-line"></div>
+    </div>
+    <div style="text-align:center;margin-bottom:16px">
+      <div class="lm-badge"><div class="lm-dot"></div>Authorized Access Only</div>
+    </div>
+    <div class="lm-title">Sign In to Your Account</div>
+    <div class="lm-err" id="lm-err"><span>⚠️</span><span id="lm-err-t">Galat email ya password</span></div>
+    <div class="lm-field">
+      <label>Email Address</label>
+      <div class="lm-fw"><span class="lm-fi">📧</span><input type="email" id="lm-email" placeholder="aapka@email.com" autocomplete="email"/></div>
+    </div>
+    <div class="lm-field">
+      <label>Password</label>
+      <div class="lm-fw"><span class="lm-fi">🔒</span><input type="password" id="lm-pass" placeholder="••••••••" autocomplete="current-password"/><button class="lm-pw" id="lm-pw-btn" type="button">👁️</button></div>
+    </div>
+    <button class="lm-btn" id="lm-btn">🔓 LOGIN</button>
+    <div class="lm-footer">
+      Payment ke baad credentials milenge.<br>
+      <strong>📞 <a href="tel:03047069960">03047069960</a></strong> &nbsp;|&nbsp;
+      <strong>💬 <a href="https://wa.me/923047069960" target="_blank">WhatsApp</a></strong>
+    </div>
+  </div>
+</div>
+
+<!-- Admin Panel -->
+<div id="admin-panel">
+  <div class="ap-nav">
+    <div style="display:flex;align-items:center;gap:9px">
+      <div class="ap-logo">MODX<span>.</span>ADMIN</div>
+      <div class="ap-badge">🔴 ADMIN ONLY</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:11px">
+      <span id="ap-uname" style="font-size:0.76em;color:#9298b0"></span>
+      <button class="ap-logout" onclick="apLogout()">Logout</button>
+    </div>
+  </div>
+  <div class="ap-body">
+    <div class="ap-title">👥 USER MANAGEMENT</div>
+    <div class="ap-sub">Payment ke baad naaya customer add karo — woh turant AR Tool use kar sakta hai</div>
+    <div class="ap-stats">
+      <div class="ap-stat"><span class="ap-sn" id="ap-s1">0</span><span class="ap-sl">Total</span></div>
+      <div class="ap-stat"><span class="ap-sn" id="ap-s2" style="color:#00e676">0</span><span class="ap-sl">Customers</span></div>
+      <div class="ap-stat"><span class="ap-sn" id="ap-s3" style="color:#ff9240">0</span><span class="ap-sl">Added</span></div>
+    </div>
+    <div class="ap-card">
+      <div class="ap-ct">➕ Naaya Customer Add Karo</div>
+      <div class="ap-fr">
+        <div class="ap-fg"><label>Customer Email</label><input type="email" id="ap-em" placeholder="customer@gmail.com"/></div>
+        <div class="ap-fg"><label>Password</label><input type="text" id="ap-pw" placeholder="Min 6 characters"/></div>
+      </div>
+      <div class="ap-fr">
+        <div class="ap-fg"><label>Customer Name</label><input type="text" id="ap-nm" placeholder="Ahmed Khan"/></div>
+        <div class="ap-fg"><label>Phone (WhatsApp)</label><input type="text" id="ap-ph" placeholder="03001234567"/></div>
+      </div>
+      <div class="ap-br">
+        <button class="ap-b ap-b-or" onclick="apAdd()">➕ ADD USER</button>
+        <button class="ap-b ap-b-gh" onclick="apGenPass()">🎲 Auto Password</button>
+      </div>
+      <div class="ap-msgbox" id="ap-msgbox">
+        <div class="ap-mbt">📤 WhatsApp Message Ready:</div>
+        <textarea id="ap-msg" rows="9" readonly></textarea>
+        <div class="ap-br" style="margin-top:9px">
+          <button class="ap-b ap-b-gn" onclick="apSendWA()">💬 WhatsApp Pe Bhejo</button>
+          <button class="ap-b ap-b-gh" onclick="apCopyMsg()">📋 Copy</button>
+        </div>
+      </div>
+      <div class="ap-note">
+        ⚠️ <strong>Permanent save:</strong> Neeche ke USERS array mein customer add karo → file save karo → Netlify pe re-upload karo
+      </div>
+    </div>
+    <div class="ap-card">
+      <div class="ap-ct">📋 Customers List</div>
+      <div id="ap-tbl"></div>
+    </div>
+    <div class="ap-card" style="border-color:rgba(255,107,0,0.15)">
+      <div class="ap-ct">📝 Permanently Add Karne Ka Tarika</div>
+      <div style="font-size:0.8em;color:#9298b0;line-height:1.8">
+        1. Yeh <strong style="color:#f0f2f8">index.html</strong> file Notepad mein kholo<br>
+        2. Ctrl+F se dhundo: <code style="background:rgba(255,107,0,0.1);padding:1px 6px;border-radius:3px;color:#ff6b00;font-family:monospace">CUSTOMERS — Payment ke baad</code><br>
+        3. Is block ko uncomment karo:
+        <pre class="ap-pre">{
+  email: "<a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="a1c2d4d2d5ceccc4d3e1c6ccc0c8cd8fc2cecc">[email&#160;protected]</a>",
+  pass:  "Pass1234",
+  name:  "Ahmed Khan",
+  role:  "customer"
+},</pre>
+        4. File save karo → Netlify pe re-upload karo ✅
+      </div>
+    </div>
+  </div>
+</div>
+<div id="ap-toast"></div>
+
+<!-- ══ MARKETING WEBSITE ══ -->
+<div id="pg-home">
+
+<!-- Sticky WA -->
+<a class="sticky-wa" href="https://wa.me/923047069960" target="_blank">💬</a>
+
+<!-- NAV -->
+<nav class="site-nav" id="site-nav">
+  <a class="snav-logo" href="#"><div class="snav-dot"></div>MODX<span>.</span>MOTORS</a>
+  <div class="snav-links">
+    <a class="snav-link" href="#services">Services</a>
+    <a class="snav-link" href="#how">Process</a>
+    <a class="snav-link" href="#owner">About</a>
+  </div>
+  <button class="snav-cta" onclick="openLogin()">🔐 AR Tool Login</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-orb o1"></div>
+  <div class="hero-orb o2"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Pakistan's #1 AR Modification Studio</div>
+    <h1 class="hero-title">
+      <span class="l1">Transform</span>
+      <span class="l2">Your Ride</span>
+      <span class="l3">With AR</span>
+    </h1>
+    <p class="hero-sub"><strong>Pehle dekho, phir banwao.</strong> ModX Motors ka AR system aapki car ka live preview deta hai — rims se lekar body kit tak, sab kuch ek click mein.</p>
+    <div class="hero-btns">
+      <a class="btn-primary" href="https://wa.me/923047069960?text=Assalam o Alaikum! Free consultation chahiye" target="_blank">📞 Free Consultation</a>
+      <button class="btn-secondary" onclick="openLogin()">🔐 AR Tool Access</button>
+    </div>
+    <div class="hero-stats">
+      <div><span class="hst-n">500+</span><span class="hst-l">Cars Modified</span></div>
+      <div><span class="hst-n">98%</span><span class="hst-l">Satisfaction</span></div>
+      <div><span class="hst-n">5★</span><span class="hst-l">Rating</span></div>
+      <div><span class="hst-n">FREE</span><span class="hst-l">AR Preview</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-bar">
+  <div class="mq-track">
+    <div class="mq-item">Rims & Wheels</div><div class="mq-item">Body Kits</div><div class="mq-item">Custom Paint</div><div class="mq-item">Spoilers</div><div class="mq-item">Exhaust</div><div class="mq-item">Interior Mods</div><div class="mq-item">LED Lighting</div><div class="mq-item">Performance</div><div class="mq-item">Window Tint</div><div class="mq-item">Under Glow</div><div class="mq-item">AR Preview Free</div>
+    <div class="mq-item">Rims & Wheels</div><div class="mq-item">Body Kits</div><div class="mq-item">Custom Paint</div><div class="mq-item">Spoilers</div><div class="mq-item">Exhaust</div><div class="mq-item">Interior Mods</div><div class="mq-item">LED Lighting</div><div class="mq-item">Performance</div><div class="mq-item">Window Tint</div><div class="mq-item">Under Glow</div><div class="mq-item">AR Preview Free</div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section class="sec hiw-bg" id="how">
+  <div class="sec-in">
+    <div class="reveal"><div class="sec-ey">Our Process</div><h2 class="sec-title">Simple. Fast. <span style="color:#ff6b00">Guaranteed.</span></h2></div>
+    <div class="hiw-grid reveal d2">
+      <div class="hiw-card"><div class="hiw-n">01</div><span class="hiw-icon">📸</span><h3>Car Lao ya Photo Do</h3><p>Apni car studio mein lao ya photo upload karo — AR system turant ready.</p></div>
+      <div class="hiw-card"><div class="hiw-n">02</div><span class="hiw-icon">🔮</span><h3>Live AR Preview</h3><p>Real-time modifications aapki actual car pe — rims, color, body kit, sab kuch live.</p></div>
+      <div class="hiw-card"><div class="hiw-n">03</div><span class="hiw-icon">💰</span><h3>Instant Quote</h3><p>Selected mods ka turant price. Koi hidden charges nahi — 100% transparent.</p></div>
+      <div class="hiw-card"><div class="hiw-n">04</div><span class="hiw-icon">✅</span><h3>Approve & Build</h3><p>100% satisfied hone ke baad kaam shuru. Jo dekha wahi milega — guaranteed.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="sec" id="services">
+  <div class="sec-in">
+    <div class="reveal"><div class="sec-ey">Services</div><h2 class="sec-title">Every Mod <span style="color:#ff6b00">Possible</span></h2></div>
+    <div class="svc-grid">
+      <div class="svc-card reveal d1"><div class="svc-ic">⚙️</div><h3>Rims & Tires</h3><p>Sport, Racing, Luxury, Forged — 6 styles, 17" to 20". Wide tires, lowering, Brembo brakes.</p><div class="svc-price">Starting Rs. 35,000</div></div>
+      <div class="svc-card reveal d2"><div class="svc-ic">🏎️</div><h3>Body Kits</h3><p>Basic Kit, Full Kit, Wide Body — bumpers, skirts, fender flares. Complete transformation.</p><div class="svc-price">Starting Rs. 35,000</div></div>
+      <div class="svc-card reveal d3"><div class="svc-ic">🎨</div><h3>Custom Paint</h3><p>Solid, Metallic, Matte, Pearl, Chrome, Carbon — 6 finishes. Full vinyl wrap available.</p><div class="svc-price">Starting Rs. 15,000</div></div>
+      <div class="svc-card reveal d1"><div class="svc-ic">💡</div><h3>Lighting</h3><p>DRL, Angel Eyes, LED Headlights, Taillights, Under Glow (3 colors), Interior RGB.</p><div class="svc-price">Starting Rs. 6,000</div></div>
+      <div class="svc-card reveal d2"><div class="svc-ic">⚡</div><h3>Performance</h3><p>Exhaust, Turbo Kit, ECU Tune, Cold Air Intake, Intercooler, NOS — real power.</p><div class="svc-price">Starting Rs. 8,000</div></div>
+      <div class="svc-card reveal d3"><div class="svc-ic">🛋️</div><h3>Interior</h3><p>Leather/Racing seats, Carbon steering, Android screen, Digital cluster, Premium audio.</p><div class="svc-price">Starting Rs. 6,000</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- OWNER -->
+<section class="sec owner-sec" id="owner">
+  <div class="sec-in">
+    <div class="owner-grid">
+      <div class="reveal">
+        <div class="owner-card">
+          <div class="owner-av">HM</div>
+          <div class="owner-name">Haseeb Malik</div>
+          <div class="owner-role">Founder & Chief Modifier</div>
+          <div class="owner-div"></div>
+          <div class="oc-list">
+            <a class="oc-item" href="tel:03047069960"><span>📞</span><div><div class="oc-lbl">Call</div><div class="oc-val">03047069960</div></div></a>
+            <a class="oc-item" href="https://wa.me/923047069960" target="_blank"><span>💬</span><div><div class="oc-lbl">WhatsApp</div><div class="oc-val">+92 304 7069960</div></div></a>
+            <div class="oc-item"><span>📍</span><div><div class="oc-lbl">Location</div><div class="oc-val">ModX Motors Studio</div></div></div>
+            <div class="oc-item"><span>🕐</span><div><div class="oc-lbl">Hours</div><div class="oc-val">Mon–Sat · 9AM–8PM</div></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal d2">
+        <div class="sec-ey">About</div>
+        <h2 class="sec-title">Pakistan Ka <span style="color:#ff6b00">Best</span></h2>
+        <p class="about-desc"><strong>Haseeb Malik</strong> ne ModX Motors ko ek clear vision ke saath start kiya — ke Pakistan mein car modification affordable, transparent, aur visually stunning honi chahiye.</p>
+        <p class="about-desc"><strong>10+ saal ke experience</strong> aur Pakistan ka pehla <strong>AR-powered modification studio</strong> — 500+ cars transform ki hain.</p>
+        <div class="about-badges"><div class="abadge">AR Technology</div><div class="abadge">10+ Years</div><div class="abadge">500+ Builds</div><div class="abadge">Zero Surprises</div><div class="abadge">Quality Assured</div></div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <a class="btn-primary" href="https://wa.me/923047069960" target="_blank">💬 WhatsApp Karo</a>
+          <a class="btn-secondary" href="tel:03047069960">📞 Call Karo</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-sec">
+  <div style="position:relative;z-index:1">
+    <div class="sec-ey" style="justify-content:center">Free AR Preview</div>
+    <h2 class="sec-title" style="text-align:center">Apni Car Ka Free<br><span style="color:#ff6b00">AR Preview Lo!</span></h2>
+    <p class="sec-sub" style="margin:0 auto 30px;text-align:center">Koi commitment nahi — sirf aao, live preview dekho, phir decide karo.</p>
+    <div style="display:flex;justify-content:center;gap:13px;flex-wrap:wrap">
+      <a class="btn-primary" href="https://wa.me/923047069960?text=Free AR Preview chahiye!" target="_blank">💬 WhatsApp Appointment</a>
+      <a class="btn-secondary" href="tel:03047069960">📞 03047069960</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand"><span class="footer-logo">MODX.MOTORS</span><p>Pakistan ka pehla AR-powered car modification studio. Pehle dekho, phir banwao.</p><div class="footer-soc"><a class="fsoc" href="https://wa.me/923047069960" target="_blank">💬</a><a class="fsoc" href="tel:03047069960">📞</a><a class="fsoc" href="#">📘</a><a class="fsoc" href="#">📸</a></div></div>
+    <div class="footer-col"><h4>Services</h4><ul><li><a href="#">Rims & Wheels</a></li><li><a href="#">Body Kits</a></li><li><a href="#">Custom Paint</a></li><li><a href="#">LED Lighting</a></li><li><a href="#">Performance</a></li><li><a href="#">Interior Mods</a></li></ul></div>
+    <div class="footer-col"><h4>Studio</h4><ul><li><a href="#" onclick="openLogin();return false">🔐 AR Tool Login</a></li><li><a href="#how">How It Works</a></li><li><a href="#services">Services</a></li><li><a href="#owner">About Us</a></li></ul></div>
+    <div class="footer-col"><h4>Contact</h4><ul><li><a href="tel:03047069960">📞 03047069960</a></li><li><a href="https://wa.me/923047069960">💬 WhatsApp</a></li><li><a href="#">📍 ModX Motors Studio</a></li><li><a href="#">🕐 Mon–Sat 9AM–8PM</a></li></ul></div>
+  </div>
+  <div class="footer-bot"><div class="footer-copy">© 2024 <strong>ModX Motors</strong> by Haseeb Malik</div><div style="font-size:0.7em;color:#6a6f88;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);padding:3px 10px;border-radius:3px;">AR Studio · Pakistan</div></div>
+</footer>
+
+</div><!-- end pg-home -->
+
+<!-- AR TOOL -->
+<div id="pg-app">
+
+
+<!-- HEADER + OWNER BAR -->
+<div class="hdr">
+  <div class="hdr-top">
+    <div class="hdr-logo">MODX<span>.</span>MOTORS<div class="hdr-badge">AR PRO</div></div>
+    <div class="hdr-tagline">Real-Time AR Car Modification Studio</div>
+    <div class="hdr-status"><div class="hdr-dot"></div>STUDIO ONLINE</div>
+  </div>
+  <div class="owner-bar">
+    <div class="owner-info">
+      <div class="owner-name-block">
+        <div class="owner-avatar">HM</div>
+        <div>
+          <div class="owner-name">Haseeb Malik</div>
+          <div class="owner-title">Owner & Chief Modifier</div>
+        </div>
+      </div>
+      <div class="owner-sep"></div>
+      <div class="owner-contact-btns">
+        <a class="oc-btn oc-btn-phone" href="tel:03047069960">📞 03047069960</a>
+        <a class="oc-btn oc-btn-wa" href="https://wa.me/923047069960" target="_blank">💬 WhatsApp</a>
+        <div class="oc-btn oc-btn-loc">📍 ModX Motors Studio</div>
+      </div>
+    </div>
+    <div style="font-family:'Rajdhani',sans-serif;font-size:0.68em;color:var(--muted);letter-spacing:2px;text-align:right;">
+      <div style="color:var(--accent2);">FREE CONSULTATION</div>
+      <div>Walk-in Welcome · AR Preview Free</div>
+    </div>
+  </div>
+</div>
+
+<div class="main-layout">
+
+  <!-- ══════════════════════════════
+       LEFT SIDEBAR — MOD TOOLS
+  ══════════════════════════════ -->
+  <div class="sidebar">
+    <div class="sidebar-tabs">
+      <div class="stab active" onclick="showPanel('rims',this)">⚙️ Rims</div>
+      <div class="stab" onclick="showPanel('body',this)">🏎️ Body</div>
+      <div class="stab" onclick="showPanel('paint',this)">🎨 Paint</div>
+      <div class="stab" onclick="showPanel('lights',this)">💡 Lights</div>
+      <div class="stab" onclick="showPanel('interior',this)">🛋️ Interior</div>
+      <div class="stab" onclick="showPanel('perf',this)">⚡ Perf</div>
+      <div class="stab" onclick="showPanel('budget',this)">💰 Budget</div>
+    </div>
+
+    <!-- RIMS PANEL -->
+    <div class="spanel active" id="panel-rims">
+      <div class="mod-section-title">Alloy Rims</div>
+      <div class="mod-row cols2">
+        <div class="mopt active" id="opt-rim-stock" onclick="setRim('stock',this)">
+          <div class="mo-tick">✓</div><div class="mo-icon">⚙️</div>
+          <div class="mo-name">Stock</div><div class="mo-sub">Original</div><div class="mo-price">Free</div>
+        </div>
+        <div class="mopt" id="opt-rim-sport" onclick="setRim('sport',this)">
+          <div class="mo-tick">✓</div><div class="mo-icon">🔵</div>
+          <div class="mo-name">Sport 17"</div><div class="mo-sub">Multi-spoke</div><div class="mo-price">Rs. 35,000</div>
+        </div>
+        <div class="mopt" id="opt-rim-racing" onclick="setRim('racing',this)">
+          <div class="mo-tick">✓</div><div class="mo-icon">🔶</div>
+          <div class="mo-name">Racing 18"</div><div class="mo-sub">Star pattern</div><div class="mo-price">Rs. 55,000</div>
+        </div>
+        <div class="mopt" id="opt-rim-luxury" onclick="setRim('luxury',this)">
+          <div class="mo-tick">✓</div><div class="mo-icon">💎</div>
+          <div class="mo-name">Luxury 19"</div><div class="mo-sub">Chrome spoke</div><div class="mo-price">Rs. 80,000</div>
+        </div>
+        <div class="mopt" id="opt-rim-mesh" onclick="setRim('mesh',this)">
+          <div class="mo-tick">✓</div><div class="mo-icon">🕸️</div>
+          <div class="mo-name">Mesh 18"</div><div class="mo-sub">Deep dish</div><div class="mo-price">Rs. 65,000</div>
+        </div>
+        <div class="mopt" id="opt-rim-forged" onclick="setRim('forged',this)">
+          <div class="mo-tick">✓</div><div class="mo-icon">🏆</div>
+          <div class="mo-name">Forged 20"</div><div class="mo-sub">Track grade</div><div class="mo-price">Rs. 120,000</div>
+        </div>
+      </div>
+      <div class="mod-section-title">Tires</div>
+      <div class="mod-row cols2">
+        <div class="mopt" id="opt-tire-perf" onclick="toggleOpt('tire-perf',this,25000)">
+          <div class="mo-tick">✓</div><div class="mo-icon">🛞</div>
+          <div class="mo-name">Performance</div><div class="mo-sub">Low profile</div><div class="mo-price">Rs. 25,000</div>
+        </div>
+        <div class="mopt" id="opt-tire-fat" onclick="toggleOpt('tire-fat',this,40000)">
+          <div class="mo-tick">✓</div><div class="mo-icon">🔘</div>
+          <div class="mo-name">Wide Tires</div><div class="mo-sub">+30mm wider</div><div class="mo-price">Rs. 40,000</div>
+        </div>
+      </div>
+      <div class="mod-section-title">Suspension</div>
+      <div class="mod-row cols2">
+        <div class="mopt" id="opt-lowered" onclick="toggleOpt('lowered',this,35000)">
+          <div class="mo-tick">✓</div><div class="mo-icon">⬇️</div>
+          <div class="mo-name">Lowered</div><div class="mo-sub">−35mm drop</div><div class="mo-price">Rs. 35,000</div>
+        </div>
+        <div class="mopt" id="opt-coilover" onclick="toggleOpt('coilover',this,65000)">
+          <div class="mo-tick">✓</div><div class="mo-icon">🔩</div>
+          <div class="mo-name">Coilovers</div><div class="mo-sub">Adjustable</div><div class="mo-price">Rs. 65,000</div>
+        </div>
+        <div class="mopt" id="opt-brembo" onclick="toggleOpt('brembo',this,55000)">
+          <div class="mo-tick">✓</div><div class="mo-icon">🛑</div>
+          <div class="mo-name">Brembo Brakes</div><div class="mo-sub">Red caliper</div><div class="mo-price">Rs. 55,000</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BODY PANEL -->
+    <div class="spanel" id="panel-body">
+      <div class="mod-section-title">Body Kit</div>
+      <div class="mod-row cols2">
+        <div class="mopt active" id="opt-bodykit-none" onclick="setBodyKit('none',this)">
+          <div class="mo-tick">✓</div><div class="mo-icon">🚗</div>
+          <div class="mo-name">Stock Body</div><div class="mo-sub">Original</div><div class="mo-price">Free</div>
+        </div>
+        <div class="mopt" id="opt-bodykit-std" onclick="setBodyKit('std',this)">
+          <div class="mo-tick">✓</div><div class="mo-icon">⚡</div>
+          <div class="mo-name">Basic Kit</div><div class="mo-sub">Bumper+Skirts</div><div class="mo-price">Rs. 35,000</div>
+        </div>
+        <div class="mopt" id="opt-bodykit-full" onclick="setBodyKit('full',this)">
+          <div class="mo-tick">✓</div><div class="mo-icon">🔥</div>
+          <div class="mo-name">Full Kit</div><div class="mo-sub">Front+Rear+Skirts</div><div class="mo-price">Rs. 65,000</div>
+        </div>
+        <div class="mopt" id="opt-bodykit-wide" onclick="setBodyKit('wide',this)">
+          <div class="mo-tick">✓</div><div class="mo-icon">💥</div>
+          <div class="mo-name">Wide Body</div><div class="mo-sub">Fender flares</div><div class="mo-price">Rs. 95,000</div>
+        </div>
+      </div>
+      <div class="mod-section-title">Spoiler</div>
+      <div class="mod-row cols2">
+        <div class="mopt active" id="opt-spoiler-none" onclick="setSpoiler('none',this)">
+          <div class="mo-tick">✓</div><div class="mo-icon">—</div>
+          <div class="mo-name">None</div><div class="mo-sub">Stock</div><div class="mo-price">Free</div>
+        </div>
+        <div class="mopt" id="opt-spoiler-lip" onclick="setSpoiler('lip',this)">
+          <div class="mo-tick">✓</div><div class="mo-icon">🏎️</div>
+          <div class="mo-name">Lip Spoiler</div><div class="mo-sub">Subtle</div><div class="mo-price">Rs. 12,000</div>
+        </div>
+        <div class="mopt" id="opt-spoiler-sport" onclick="setSpoiler('sport',this)">
+          <div class="mo-tick">✓</div><div class="mo-icon">🏁</div>
+          <div class="mo-name">Sport Wing</div><div class="mo-sub">Aggressive</div><div class="mo-price">Rs. 25,000</div>
+        </div>
+        <div class="mopt" id="opt-spoiler-gt" onclick="setSpoiler('gt',this)">
+          <div class="mo-tick">✓</div><div class="mo-icon">🏆</div>
+          <div class="mo-name">GT Wing</div><div class="mo-sub">Track style</div><div class="mo-price">Rs. 45,000</div>
+        </div>
+      </div>
+      <div class="mod-section-title">Hood</div>
+      <div class="mod-row cols2">
+        <div class="mopt" id="opt-hood-carbon" onclick="toggleOpt('hood-carbon',this,45000)">
+          <div class="mo-tick">✓</div><div class="mo-icon">🖤</div>
+          <div class="mo-name">Carbon Hood</div><div class="mo-sub">Carbon fiber</div><div class="mo-price">Rs. 45,000</div>
+        </div>
+        <div class="mopt" id="opt-hood-vented" onclick="toggleOpt('hood-vented',this,35000)">
+          <div class="mo-tick">✓</div><div class="mo-icon">🌬️</div>
+          <div class="mo-name">Vented Hood</div><div class="mo-sub">Heat vents</div><div class="mo-price">Rs. 35,000</div>
+        </div>
+      </div>
+      <div class="mod-section-title">Extras</div>
+      <div class="mod-row cols2">
+        <div class="mopt" id="opt-diffuser" onclick="toggleOpt('diffuser',this,22000)">
+          <div class="mo-tick">✓</div><div class="mo-icon">🌀</div>
+          <div class="mo-name">Diffuser</div><div class="mo-sub">Rear racing</div><div class="mo-price">Rs. 22,000</div>
+        </div>
+        <div class="mopt" id="opt-roof-rack" onclick="toggleOpt('roof-rack',this,18000)">
+          <div class="mo-tick">✓</div><div class="mo-icon">📦</div>
+          <div class="mo-name">Roof Rack</div><div class="mo-sub">Utility bars</div><div class="mo-price">Rs. 18,000</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAINT PANEL -->
+    <div class="spanel" id="panel-paint">
+      <div class="mod-section-title">Color</div>
+      <div class="color-row" id="color-swatches"></div>
+      <div class="custom-color-wrap">
+        <label>Custom:</label>
+        <input type="color" id="custom-color" value="#cc3300" oninput="applyColor(this.value,true)"/>
+        <span style="font-size:0.72em;color:var(--muted2)">Koi bhi color</span>
+      </div>
+      <div class="mod-section-title">Paint Finish</div>
+      <div class="finish-grid">
+        <div class="fin-btn active" onclick="setFinish('solid',this)">Solid</div>
+        <div class="fin-btn" onclick="setFinish('metallic',this)">Metallic</div>
+        <div class="fin-btn" onclick="setFinish('matte',this)">Matte</div>
+        <div class="fin-btn" onclick="setFinish('pearl',this)">Pearl</div>
+        <div class="fin-btn" onclick="setFinish('chrome',this)">Chrome</div>
+        <div class="fin-btn" onclick="setFinish('carbon',this)">Carbon</div>
+      </div>
+      <div class="mod-section-title">Window Tint</div>
+      <div class="mod-row cols2">
+        <div class="mopt active" id="opt-tint-none" onclick="setTint(0,this)">
+          <div class="mo-tick">✓</div><div class="mo-icon">🔳</div>
+          <div class="mo-name">No Tint</div><div class="mo-sub">Clear</div><div class="mo-price">Free</div>
+        </div>
+        <div class="mopt" id="opt-tint-light" onclick="setTint(0.35,this)">
+          <div class="mo-tick">✓</div><div class="mo-icon">🪟</div>
+          <div class="mo-name">Light 35%</div><div class="mo-sub">Legal limit</div><div class="mo-price">Rs. 6,000</div>
+        </div>
+        <div class="mopt" id="opt-tint-med" onclick="setTint(0.6,this)">
+          <div class="mo-tick">✓</div><div class="mo-icon">🌫️</div>
+          <div class="mo-name">Medium 20%</div><div class="mo-sub">Semi dark</div><div class="mo-price">Rs. 8,000</div>
+        </div>
+        <div class="mopt" id="opt-tint-dark" onclick="setTint(0.82,this)">
+          <div class="mo-tick">✓</div><div class="mo-icon">⬛</div>
+          <div class="mo-name">Dark 5%</div><div class="mo-sub">Maximum</div><div class="mo-price">Rs. 10,000</div>
+        </div>
+      </div>
+      <div class="mod-section-title">Decals</div>
+      <div class="mod-row cols2">
+        <div class="mopt" id="opt-stripe" onclick="toggleOpt('stripe',this,8000)">
+          <div class="mo-tick">✓</div><div class="mo-icon">🏁</div>
+          <div class="mo-name">Racing Stripe</div><div class="mo-sub">Hood to trunk</div><div class="mo-price">Rs. 8,000</div>
+        </div>
+        <div class="mopt" id="opt-wrap" onclick="toggleOpt('wrap',this,45000)">
+          <div class="mo-tick">✓</div><div class="mo-icon">🎨</div>
+          <div class="mo-name">Vinyl Wrap</div><div class="mo-sub">Full body</div><div class="mo-price">Rs. 45,000</div>
+        </div>
+        <div class="mopt" id="opt-ppf" onclick="toggleOpt('ppf',this,45000)">
+          <div class="mo-tick">✓</div><div class="mo-icon">🛡️</div>
+          <div class="mo-name">PPF Film</div><div class="mo-sub">Full protection</div><div class="mo-price">Rs. 45,000</div>
+        </div>
+        <div class="mopt" id="opt-ceramic" onclick="toggleOpt('ceramic',this,18000)">
+          <div class="mo-tick">✓</div><div class="mo-icon">✨</div>
+          <div class="mo-name">Ceramic Coat</div><div class="mo-sub">Nano shine</div><div class="mo-price">Rs. 18,000</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LIGHTS PANEL -->
+    <div class="spanel" id="panel-lights">
+      <div class="mod-section-title">Headlights</div>
+      <div class="mod-row cols2">
+        <div class="mopt" id="opt-led-head" onclick="toggleOpt('led-head',this,25000)">
+          <div class="mo-tick">✓</div><div class="mo-icon">🔦</div>
+          <div class="mo-name">LED Full</div><div class="mo-sub">Complete LED</div><div class="mo-price">Rs. 25,000</div>
+        </div>
+        <div class="mopt" id="opt-angel" onclick="toggleOpt('angel',this,18000)">
+          <div class="mo-tick">✓</div><div class="mo-icon">👁️</div>
+          <div class="mo-name">Angel Eyes</div><div class="mo-sub">Halo ring</div><div class="mo-price">Rs. 18,000</div>
+        </div>
+        <div class="mopt" id="opt-drl" onclick="toggleOpt('drl',this,12000)">
+          <div class="mo-tick">✓</div><div class="mo-icon">💡</div>
+          <div class="mo-name">DRL Strips</div><div class="mo-sub">Daytime LED</div><div class="mo-price">Rs. 12,000</div>
+        </div>
+        <div class="mopt" id="opt-fog" onclick="toggleOpt('fog',this,10000)">
+          <div class="mo-tick">✓</div><div class="mo-icon">🟡</div>
+          <div class="mo-name">Fog Lights</div><div class="mo-sub">Yellow LED</div><div class="mo-price">Rs. 10,000</div>
+        </div>
+      </div>
+      <div class="mod-section-title">Taillights</div>
+      <div class="mod-row cols2">
+        <div class="mopt" id="opt-led-tail" onclick="toggleOpt('led-tail',this,20000)">
+          <div class="mo-tick">✓</div><div class="mo-icon">🔴</div>
+          <div class="mo-name">LED Custom</div><div class="mo-sub">Sequential</div><div class="mo-price">Rs. 20,000</div>
+        </div>
+        <div class="mopt" id="opt-smoked-tail" onclick="toggleOpt('smoked-tail',this,12000)">
+          <div class="mo-tick">✓</div><div class="mo-icon">⬛</div>
+          <div class="mo-name">Smoked Lens</div><div class="mo-sub">Darkened</div><div class="mo-price">Rs. 12,000</div>
+        </div>
+      </div>
+      <div class="mod-section-title">Ambient & Glow</div>
+      <div class="mod-row cols2">
+        <div class="mopt" id="opt-underglow-orange" onclick="setUnderglow('orange',this)">
+          <div class="mo-tick">✓</div><div class="mo-icon">🔥</div>
+          <div class="mo-name">Underglow</div><div class="mo-sub">Orange neon</div><div class="mo-price">Rs. 15,000</div>
+        </div>
+        <div class="mopt" id="opt-underglow-blue" onclick="setUnderglow('blue',this)">
+          <div class="mo-tick">✓</div><div class="mo-icon">💙</div>
+          <div class="mo-name">Underglow</div><div class="mo-sub">Blue neon</div><div class="mo-price">Rs. 15,000</div>
+        </div>
+        <div class="mopt" id="opt-underglow-purple" onclick="setUnderglow('purple',this)">
+          <div class="mo-tick">✓</div><div class="mo-icon">💜</div>
+          <div class="mo-name">Underglow</div><div class="mo-sub">Purple neon</div><div class="mo-price">Rs. 15,000</div>
+        </div>
+        <div class="mopt" id="opt-interior-rgb" onclick="toggleOpt('interior-rgb',this,15000)">
+          <div class="mo-tick">✓</div><div class="mo-icon">🌈</div>
+          <div class="mo-name">Interior RGB</div><div class="mo-sub">Ambient full</div><div class="mo-price">Rs. 15,000</div>
+        </div>
+      </div>
+      <div class="mod-section-title">Indicators</div>
+      <div class="mod-row cols2">
+        <div class="mopt" id="opt-indicator-led" onclick="toggleOpt('indicator-led',this,8000)">
+          <div class="mo-tick">✓</div><div class="mo-icon">🟠</div>
+          <div class="mo-name">LED Indicators</div><div class="mo-sub">Sequential</div><div class="mo-price">Rs. 8,000</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PERFORMANCE PANEL -->
+    <div class="spanel" id="panel-perf">
+      <div class="mod-section-title">Exhaust</div>
+      <div class="mod-row cols2">
+        <div class="mopt active" id="opt-exhaust-stock" onclick="setExhaust('stock',this)">
+          <div class="mo-tick">✓</div><div class="mo-icon">—</div>
+          <div class="mo-name">Stock</div><div class="mo-sub">Original</div><div class="mo-price">Free</div>
+        </div>
+        <div class="mopt" id="opt-exhaust-single" onclick="setExhaust('single',this)">
+          <div class="mo-tick">✓</div><div class="mo-icon">💨</div>
+          <div class="mo-name">Cat-Back</div><div class="mo-sub">Single tip</div><div class="mo-price">Rs. 30,000</div>
+        </div>
+        <div class="mopt" id="opt-exhaust-dual" onclick="setExhaust('dual',this)">
+          <div class="mo-tick">✓</div><div class="mo-icon">💨💨</div>
+          <div class="mo-name">Dual Sport</div><div class="mo-sub">Twin tip</div><div class="mo-price">Rs. 45,000</div>
+        </div>
+        <div class="mopt" id="opt-exhaust-quad" onclick="setExhaust('quad',this)">
+          <div class="mo-tick">✓</div><div class="mo-icon">🔴</div>
+          <div class="mo-name">Race Quad</div><div class="mo-sub">4-tip system</div><div class="mo-price">Rs. 70,000</div>
+        </div>
+      </div>
+      <div class="mod-section-title">Engine Mods</div>
+      <div class="mod-row cols2">
+        <div class="mopt" id="opt-air-filter" onclick="toggleOpt('air-filter',this,8000)">
+          <div class="mo-tick">✓</div><div class="mo-icon">🌀</div>
+          <div class="mo-name">Air Filter</div><div class="mo-sub">K&N performance</div><div class="mo-price">Rs. 8,000</div>
+        </div>
+        <div class="mopt" id="opt-cold-intake" onclick="toggleOpt('cold-intake',this,18000)">
+          <div class="mo-tick">✓</div><div class="mo-icon">❄️</div>
+          <div class="mo-name">Cold Air Intake</div><div class="mo-sub">+15 HP boost</div><div class="mo-price">Rs. 18,000</div>
+        </div>
+        <div class="mopt" id="opt-turbo" onclick="toggleOpt('turbo',this,95000)">
+          <div class="mo-tick">✓</div><div class="mo-icon">⚡</div>
+          <div class="mo-name">Turbo Kit</div><div class="mo-sub">Stage 1</div><div class="mo-price">Rs. 95,000</div>
+        </div>
+        <div class="mopt" id="opt-ecu" onclick="toggleOpt('ecu',this,25000)">
+          <div class="mo-tick">✓</div><div class="mo-icon">🧠</div>
+          <div class="mo-name">ECU Tune</div><div class="mo-sub">Stage 1 remap</div><div class="mo-price">Rs. 25,000</div>
+        </div>
+        <div class="mopt" id="opt-intercooler" onclick="toggleOpt('intercooler',this,45000)">
+          <div class="mo-tick">✓</div><div class="mo-icon">🧊</div>
+          <div class="mo-name">Intercooler</div><div class="mo-sub">Front mount</div><div class="mo-price">Rs. 45,000</div>
+        </div>
+        <div class="mopt" id="opt-nos" onclick="toggleOpt('nos',this,55000)">
+          <div class="mo-tick">✓</div><div class="mo-icon">🔵</div>
+          <div class="mo-name">NOS Kit</div><div class="mo-sub">50hp shot</div><div class="mo-price">Rs. 55,000</div>
+        </div>
+      </div>
+      <div class="mod-section-title">Protection</div>
+      <div class="mod-row cols2">
+        <div class="mopt" id="opt-alarm" onclick="toggleOpt('alarm',this,22000)">
+          <div class="mo-tick">✓</div><div class="mo-icon">🔔</div>
+          <div class="mo-name">Smart Alarm</div><div class="mo-sub">GPS tracker</div><div class="mo-price">Rs. 22,000</div>
+        </div>
+        <div class="mopt" id="opt-dashcam" onclick="toggleOpt('dashcam',this,18000)">
+          <div class="mo-tick">✓</div><div class="mo-icon">📸</div>
+          <div class="mo-name">Dash Cam 4K</div><div class="mo-sub">Front+Rear</div><div class="mo-price">Rs. 18,000</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- INTERIOR PANEL -->
+    <div class="spanel" id="panel-interior">
+      <div class="mod-section-title">Seats</div>
+      <div class="mod-row cols2">
+        <div class="mopt" id="opt-seat-leather" onclick="toggleOpt('seat-leather',this,40000)">
+          <div class="mo-tick">✓</div><div class="mo-icon">🪑</div>
+          <div class="mo-name">Leather Seats</div><div class="mo-sub">Full leather</div><div class="mo-price">Rs. 40,000</div>
+        </div>
+        <div class="mopt" id="opt-seat-sport" onclick="toggleOpt('seat-sport',this,55000)">
+          <div class="mo-tick">✓</div><div class="mo-icon">🏎️</div>
+          <div class="mo-name">Sport Seats</div><div class="mo-sub">Bucket style</div><div class="mo-price">Rs. 55,000</div>
+        </div>
+        <div class="mopt" id="opt-seat-racing" onclick="toggleOpt('seat-racing',this,75000)">
+          <div class="mo-tick">✓</div><div class="mo-icon">🏆</div>
+          <div class="mo-name">Racing Seats</div><div class="mo-sub">Recaro style</div><div class="mo-price">Rs. 75,000</div>
+        </div>
+        <div class="mopt" id="opt-seat-heated" onclick="toggleOpt('seat-heated',this,22000)">
+          <div class="mo-tick">✓</div><div class="mo-icon">🔥</div>
+          <div class="mo-name">Heated Seats</div><div class="mo-sub">Winter comfort</div><div class="mo-price">Rs. 22,000</div>
+        </div>
+      </div>
+      <div class="mod-section-title">Steering Wheel</div>
+      <div class="mod-row cols2">
+        <div class="mopt" id="opt-steer-sport" onclick="toggleOpt('steer-sport',this,12000)">
+          <div class="mo-tick">✓</div><div class="mo-icon">🎮</div>
+          <div class="mo-name">Sport Steering</div><div class="mo-sub">Leather wrap</div><div class="mo-price">Rs. 12,000</div>
+        </div>
+        <div class="mopt" id="opt-steer-carbon" onclick="toggleOpt('steer-carbon',this,25000)">
+          <div class="mo-tick">✓</div><div class="mo-icon">🖤</div>
+          <div class="mo-name">Carbon Wheel</div><div class="mo-sub">Carbon fiber</div><div class="mo-price">Rs. 25,000</div>
+        </div>
+        <div class="mopt" id="opt-steer-flat" onclick="toggleOpt('steer-flat',this,20000)">
+          <div class="mo-tick">✓</div><div class="mo-icon">⬤</div>
+          <div class="mo-name">Flat Bottom</div><div class="mo-sub">Racing style</div><div class="mo-price">Rs. 20,000</div>
+        </div>
+        <div class="mopt" id="opt-steer-nardi" onclick="toggleOpt('steer-nardi',this,35000)">
+          <div class="mo-tick">✓</div><div class="mo-icon">🔵</div>
+          <div class="mo-name">Nardi Classic</div><div class="mo-sub">Wood + leather</div><div class="mo-price">Rs. 35,000</div>
+        </div>
+      </div>
+      <div class="mod-section-title">Dashboard & Display</div>
+      <div class="mod-row cols2">
+        <div class="mopt" id="opt-android-7" onclick="toggleOpt('android-7',this,18000)">
+          <div class="mo-tick">✓</div><div class="mo-icon">📱</div>
+          <div class="mo-name">Android 7"</div><div class="mo-sub">GPS + CarPlay</div><div class="mo-price">Rs. 18,000</div>
+        </div>
+        <div class="mopt" id="opt-android-10" onclick="toggleOpt('android-10',this,28000)">
+          <div class="mo-tick">✓</div><div class="mo-icon">📺</div>
+          <div class="mo-name">Android 10"</div><div class="mo-sub">Large screen</div><div class="mo-price">Rs. 28,000</div>
+        </div>
+        <div class="mopt" id="opt-digital-dash" onclick="toggleOpt('digital-dash',this,55000)">
+          <div class="mo-tick">✓</div><div class="mo-icon">📊</div>
+          <div class="mo-name">Digital Cluster</div><div class="mo-sub">Full digital</div><div class="mo-price">Rs. 55,000</div>
+        </div>
+        <div class="mopt" id="opt-hud" onclick="toggleOpt('hud',this,18000)">
+          <div class="mo-tick">✓</div><div class="mo-icon">🔭</div>
+          <div class="mo-name">HUD Display</div><div class="mo-sub">Windshield proj.</div><div class="mo-price">Rs. 18,000</div>
+        </div>
+      </div>
+      <div class="mod-section-title">Ambient Lighting</div>
+      <div class="mod-row cols2">
+        <div class="mopt" id="opt-ambient-std" onclick="toggleOpt('ambient-std',this,8000)">
+          <div class="mo-tick">✓</div><div class="mo-icon">💡</div>
+          <div class="mo-name">Ambient Light</div><div class="mo-sub">Single color</div><div class="mo-price">Rs. 8,000</div>
+        </div>
+        <div class="mopt" id="opt-ambient-rgb" onclick="toggleOpt('ambient-rgb',this,15000)">
+          <div class="mo-tick">✓</div><div class="mo-icon">🌈</div>
+          <div class="mo-name">RGB Ambient</div><div class="mo-sub">16M colors</div><div class="mo-price">Rs. 15,000</div>
+        </div>
+        <div class="mopt" id="opt-roof-light" onclick="toggleOpt('roof-light',this,12000)">
+          <div class="mo-tick">✓</div><div class="mo-icon">🌟</div>
+          <div class="mo-name">Roof LED Stars</div><div class="mo-sub">Starlight ceil.</div><div class="mo-price">Rs. 12,000</div>
+        </div>
+        <div class="mopt" id="opt-footwell-led" onclick="toggleOpt('footwell-led',this,6000)">
+          <div class="mo-tick">✓</div><div class="mo-icon">👣</div>
+          <div class="mo-name">Footwell LEDs</div><div class="mo-sub">Floor glow</div><div class="mo-price">Rs. 6,000</div>
+        </div>
+      </div>
+      <div class="mod-section-title">Audio System</div>
+      <div class="mod-row cols2">
+        <div class="mopt" id="opt-audio-std" onclick="toggleOpt('audio-std',this,25000)">
+          <div class="mo-tick">✓</div><div class="mo-icon">🔊</div>
+          <div class="mo-name">Sound System</div><div class="mo-sub">6 speakers</div><div class="mo-price">Rs. 25,000</div>
+        </div>
+        <div class="mopt" id="opt-audio-sub" onclick="toggleOpt('audio-sub',this,18000)">
+          <div class="mo-tick">✓</div><div class="mo-icon">🎵</div>
+          <div class="mo-name">Subwoofer</div><div class="mo-sub">Bass system</div><div class="mo-price">Rs. 18,000</div>
+        </div>
+        <div class="mopt" id="opt-audio-premium" onclick="toggleOpt('audio-premium',this,65000)">
+          <div class="mo-tick">✓</div><div class="mo-icon">🎼</div>
+          <div class="mo-name">Premium Audio</div><div class="mo-sub">JBL full setup</div><div class="mo-price">Rs. 65,000</div>
+        </div>
+        <div class="mopt" id="opt-amplifier" onclick="toggleOpt('amplifier',this,22000)">
+          <div class="mo-tick">✓</div><div class="mo-icon">📻</div>
+          <div class="mo-name">Amplifier</div><div class="mo-sub">1000W amp</div><div class="mo-price">Rs. 22,000</div>
+        </div>
+      </div>
+      <div class="mod-section-title">Interior Trim</div>
+      <div class="mod-row cols2">
+        <div class="mopt" id="opt-carbon-trim" onclick="toggleOpt('carbon-trim',this,20000)">
+          <div class="mo-tick">✓</div><div class="mo-icon">🖤</div>
+          <div class="mo-name">Carbon Trim</div><div class="mo-sub">Dashboard panels</div><div class="mo-price">Rs. 20,000</div>
+        </div>
+        <div class="mopt" id="opt-wood-trim" onclick="toggleOpt('wood-trim',this,18000)">
+          <div class="mo-tick">✓</div><div class="mo-icon">🪵</div>
+          <div class="mo-name">Wood Trim</div><div class="mo-sub">Luxury finish</div><div class="mo-price">Rs. 18,000</div>
+        </div>
+        <div class="mopt" id="opt-floor-mats" onclick="toggleOpt('floor-mats',this,8000)">
+          <div class="mo-tick">✓</div><div class="mo-icon">🟫</div>
+          <div class="mo-name">3D Floor Mats</div><div class="mo-sub">Custom fit</div><div class="mo-price">Rs. 8,000</div>
+        </div>
+        <div class="mopt" id="opt-gear-knob" onclick="toggleOpt('gear-knob',this,6000)">
+          <div class="mo-tick">✓</div><div class="mo-icon">🎯</div>
+          <div class="mo-name">Sport Gear Knob</div><div class="mo-sub">Aluminum/leather</div><div class="mo-price">Rs. 6,000</div>
+        </div>
+        <div class="mopt" id="opt-pedals" onclick="toggleOpt('pedals',this,8000)">
+          <div class="mo-tick">✓</div><div class="mo-icon">🦶</div>
+          <div class="mo-name">Sport Pedals</div><div class="mo-sub">Aluminum set</div><div class="mo-price">Rs. 8,000</div>
+        </div>
+        <div class="mopt" id="opt-roll-cage" onclick="toggleOpt('roll-cage',this,45000)">
+          <div class="mo-tick">✓</div><div class="mo-icon">🔗</div>
+          <div class="mo-name">Roll Cage</div><div class="mo-sub">Racing safety</div><div class="mo-price">Rs. 45,000</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BUDGET PANEL -->
+    <div class="spanel" id="panel-budget">
+      <div class="tip-note">💡 Apna budget enter karo — main automatically best modifications suggest karunga aapke liye!</div>
+      <div class="budget-input-wrap">
+        <label>BUDGET (PKR)</label>
+        <input type="number" id="budget-val" placeholder="100000" min="0"/>
+      </div>
+      <div class="quick-grid">
+        <div class="qbtn" onclick="document.getElementById('budget-val').value=50000">Rs. 50K</div>
+        <div class="qbtn" onclick="document.getElementById('budget-val').value=100000">Rs. 1 Lakh</div>
+        <div class="qbtn" onclick="document.getElementById('budget-val').value=250000">Rs. 2.5L</div>
+        <div class="qbtn" onclick="document.getElementById('budget-val').value=500000">Rs. 5 Lakh</div>
+      </div>
+      <div style="font-size:0.68em;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:6px;">Priority</div>
+      <div class="pri-grid">
+        <div class="pri-btn active" id="pri-balanced" onclick="setPri('balanced',this)">⚖️ Balanced</div>
+        <div class="pri-btn" id="pri-looks" onclick="setPri('looks',this)">🎨 Looks</div>
+        <div class="pri-btn" id="pri-speed" onclick="setPri('speed',this)">⚡ Speed</div>
+        <div class="pri-btn" id="pri-protect" onclick="setPri('protect',this)">🛡️ Protect</div>
+      </div>
+      <button class="calc-btn" onclick="calcBudget()">🔍 BEST PACKAGE DHUNDO</button>
+      <div id="budget-result" style="display:none;">
+        <div style="display:flex;justify-content:space-between;font-size:0.72em;margin-bottom:4px;">
+          <span style="color:var(--muted)">Budget Used</span>
+          <span id="bpct-label" style="color:var(--accent2);font-weight:700;"></span>
+        </div>
+        <div class="budget-meter"><div class="budget-fill" id="budget-fill" style="width:0%"></div></div>
+        <div id="budget-items" style="margin-top:6px;"></div>
+        <button class="calc-btn" style="margin-top:10px;" onclick="applyBudgetMods()">✅ Yeh Mods Apply Karo!</button>
+      </div>
+    </div>
+
+    <!-- SIDEBAR TOTAL -->
+    <div class="sidebar-total">
+      <div><div class="st-label">Total Estimate</div><div class="st-amount" id="sidebar-total">Rs. 0</div></div>
+      <div style="font-family:'Rajdhani',sans-serif;font-size:0.7em;color:var(--muted);text-align:right;">
+        <div id="mod-count" style="color:var(--accent2);">0 mods</div>
+        <div>selected</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════
+       CENTER STAGE — CANVAS
+  ══════════════════════════════ -->
+  <div class="stage-area">
+    <!-- CAR SELECTOR BAR -->
+    <div class="car-selector">
+      <div class="csel-label">Car Source:</div>
+      <div class="car-source-btn active" id="src-sample" onclick="setSource('sample')">
+        <span class="csb-icon">🚗</span> Sample Car
+      </div>
+      <div class="car-source-btn" id="src-upload" onclick="document.getElementById('upload-input').click()">
+        <span class="csb-icon">🖼️</span> Upload Photo
+        <input type="file" id="upload-input" accept="image/*" style="display:none" onchange="loadPhoto(event)"/>
+      </div>
+      <div class="car-source-btn" id="src-camera" onclick="toggleCamera()">
+        <span class="csb-icon">📷</span> Live Camera
+      </div>
+      <div class="csel-divider"></div>
+      <div class="csel-label">Model:</div>
+      <div class="sample-cars-row" id="sample-cars-row">
+        <div class="sample-car-btn active" id="scar-sedan" onclick="selectSample('sedan',this)"><div class="scb-icon">🚗</div>Sedan</div>
+        <div class="sample-car-btn" id="scar-suv" onclick="selectSample('suv',this)"><div class="scb-icon">🚙</div>SUV</div>
+        <div class="sample-car-btn" id="scar-sports" onclick="selectSample('sports',this)"><div class="scb-icon">🏎️</div>Sports</div>
+        <div class="sample-car-btn" id="scar-hatch" onclick="selectSample('hatch',this)"><div class="scb-icon">🚘</div>Hatchback</div>
+        <div class="sample-car-btn" id="scar-pickup" onclick="selectSample('pickup',this)"><div class="scb-icon">🛻</div>Pickup</div>
+      </div>
+    </div>
+
+    <!-- CANVAS AREA -->
+    <div class="canvas-wrap" id="canvas-wrap">
+      <canvas id="main-canvas"></canvas>
+      <!-- AR HUD overlay -->
+      <div class="ar-hud">
+        <div class="ar-corner tl"></div><div class="ar-corner tr"></div>
+        <div class="ar-corner bl"></div><div class="ar-corner br"></div>
+        <div class="ar-status"><div class="ar-dot"></div>AR MODIFIER ACTIVE</div>
+        <div class="ar-scanline"></div>
+        <div class="mod-tags" id="mod-tags"></div>
+      </div>
+      <!-- Camera controls -->
+      <div class="cam-controls" id="cam-controls" style="display:none;">
+        <button class="cam-btn cam-stop" onclick="stopCamera()">⏹ Band Karo</button>
+        <button class="cam-btn cam-capture" onclick="captureCamera()">📸 Capture</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════
+       RIGHT PANEL — ORDER SUMMARY
+  ══════════════════════════════ -->
+  <div class="right-panel">
+    <div class="rp-header">
+      <div class="rp-title">📋 Order Summary</div>
+    </div>
+    <div class="rp-scroll" id="rp-scroll">
+      <div style="color:var(--muted);font-size:0.75em;text-align:center;padding:20px 0;">
+        Koi modification select nahi ki abhi
+      </div>
+    </div>
+    <div class="rp-total-box">
+      <div class="rp-total-label">Grand Total</div>
+      <div class="rp-total-num" id="rp-total">Rs. 0</div>
+      <button class="rp-order-btn" onclick="placeOrder()">📞 ORDER KARO</button>
+      <button class="rp-reset-btn" onclick="resetAll()">🔄 Reset All</button>
+    </div>
+  </div>
+</div>
+
+
+</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+// ════════════════════════════════════════
+// USERS — Yahan customers add karo
+// ════════════════════════════════════════
+const USERS = [
+  // ADMIN
+  {
+    email: "haseeb@modxmotors.com",  // 🔴 Apna email
+    pass:  "Haseeb@2024",             // 🔴 Apna password
+    name:  "Haseeb Malik",
+    role:  "admin"
+  },
+
+  // CUSTOMERS — Payment ke baad yahan add karo:
+  // {
+  //   email: "customer@gmail.com",
+  //   pass:  "Pass1234",
+  //   name:  "Ahmed Khan",
+  //   role:  "customer"
+  // },
+];
+
+// ════════════════════════════════════════
+// LOGIN SYSTEM
+// ════════════════════════════════════════
+function openLogin(){
+  document.getElementById('login-modal').classList.add('show');
+  setTimeout(()=>document.getElementById('lm-email').focus(),100);
+}
+function closeLogin(){
+  document.getElementById('login-modal').classList.remove('show');
+}
+
+const lmBtn  = document.getElementById('lm-btn');
+const lmEmail= document.getElementById('lm-email');
+const lmPass = document.getElementById('lm-pass');
+const lmErr  = document.getElementById('lm-err');
+
+function lmShowErr(msg){
+  document.getElementById('lm-err-t').textContent=msg;
+  lmErr.classList.add('show');
+  lmEmail.classList.add('err'); lmPass.classList.add('err');
+  lmBtn.disabled=false; lmBtn.innerHTML='🔓 LOGIN';
+}
+
+function doLogin(){
+  const email=lmEmail.value.trim().toLowerCase();
+  const pass =lmPass.value;
+  if(!email){lmShowErr('Email daalo!');return;}
+  if(!pass) {lmShowErr('Password daalo!');return;}
+  lmBtn.disabled=true;
+  lmBtn.innerHTML='<span class="lm-spin"></span>Checking...';
+  lmErr.classList.remove('show');
+  lmEmail.classList.remove('err'); lmPass.classList.remove('err');
+  setTimeout(()=>{
+    const user=USERS.find(u=>u.email.toLowerCase()===email&&u.pass===pass);
+    if(!user){lmShowErr('Email ya password galat hai!');return;}
+    sessionStorage.setItem('mx_user',JSON.stringify({...user,time:Date.now()}));
+    const s=document.getElementById('lm-success');
+    document.getElementById('ls-sub-text').textContent=user.role==='admin'?'Admin Panel khul raha hai...':'AR Studio khul raha hai...';
+    document.getElementById('login-modal').classList.remove('show');
+    s.classList.add('show');
+    setTimeout(()=>{
+      s.classList.remove('show');
+      if(user.role==='admin') showAdmin();
+      else showApp();
+    },1800);
+  },700);
+}
+
+lmBtn.addEventListener('click',doLogin);
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&document.getElementById('login-modal').classList.contains('show')&&!lmBtn.disabled)doLogin();});
+document.getElementById('lm-pw-btn').addEventListener('click',function(){
+  lmPass.type=lmPass.type==='password'?'text':'password';
+  this.textContent=lmPass.type==='password'?'👁️':'🙈';
+});
+[lmEmail,lmPass].forEach(el=>el.addEventListener('input',()=>{el.classList.remove('err');lmErr.classList.remove('show');}));
+
+// ════════════════════════════════════════
+// SCREEN MANAGER
+// ════════════════════════════════════════
+function showAdmin(){
+  document.getElementById('pg-home').classList.add('hidden');
+  document.getElementById('admin-panel').classList.add('show');
+  const u=JSON.parse(sessionStorage.getItem('mx_user')||'{}');
+  document.getElementById('ap-uname').textContent=u.name||u.email;
+  apRender();
+}
+function showApp(){
+  document.getElementById('pg-home').classList.add('hidden');
+  document.getElementById('pg-app').classList.add('show');
+  setTimeout(()=>{
+    try{initColors();resizeCanvas();}catch(e){}
+  },200);
+}
+function apLogout(){
+  sessionStorage.removeItem('mx_user');
+  document.getElementById('admin-panel').classList.remove('show');
+  document.getElementById('pg-home').classList.remove('hidden');
+}
+
+// Session check on load
+(function(){
+  const s=sessionStorage.getItem('mx_user');
+  if(!s)return;
+  try{
+    const u=JSON.parse(s);
+    if(Date.now()-u.time>86400000){sessionStorage.removeItem('mx_user');return;}
+    if(u.role==='admin')showAdmin();
+    else showApp();
+  }catch(e){sessionStorage.removeItem('mx_user');}
+})();
+
+// ════════════════════════════════════════
+// ADMIN LOGIC
+// ════════════════════════════════════════
+let apUsers=JSON.parse(sessionStorage.getItem('mx_tmp')||'[]');
+
+function apAdd(){
+  const email=document.getElementById('ap-em').value.trim().toLowerCase();
+  const pass =document.getElementById('ap-pw').value.trim();
+  const name =document.getElementById('ap-nm').value.trim()||'Customer';
+  const phone=document.getElementById('ap-ph').value.trim();
+  if(!email){apToast('⚠️ Email zaroori!','er');return;}
+  if(!pass||pass.length<6){apToast('⚠️ Min 6 chars password!','er');return;}
+  if(apUsers.find(u=>u.email===email)){apToast('⚠️ Already added!','er');return;}
+  const user={email,pass,name,phone,date:new Date().toLocaleDateString(),role:'customer'};
+  apUsers.push(user);
+  sessionStorage.setItem('mx_tmp',JSON.stringify(apUsers));
+  const siteUrl=window.location.href.split('?')[0];
+  const msg=`*ModX Motors — AR Studio Access* 🚗🔥
+
+Assalam o Alaikum ${name} bhai!
+
+Aapka payment confirm ho gaya ✅
+
+━━━━━━━━━━━━━━━━━━━
+🌐 *Link:* ${siteUrl}
+📧 *Email:* ${email}
+🔒 *Password:* ${pass}
+━━━━━━━━━━━━━━━━━━━
+
+Link kholo → "AR Tool Access" dabao
+Email + Password dalo → AR Studio open! ✅
+
+📞 03047069960 — Haseeb Malik
+_ModX Motors_`;
+  document.getElementById('ap-msg').value=msg;
+  window._apMsg=msg; window._apPhone=phone;
+  document.getElementById('ap-msgbox').classList.add('show');
+  ['ap-em','ap-pw','ap-nm','ap-ph'].forEach(id=>document.getElementById(id).value='');
+  apRender(); apToast('✅ User add ho gaya! Message ready.','ok');
+}
+function apGenPass(){
+  const c='ABCDEFGHJKMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789';
+  let p='';for(let i=0;i<8;i++)p+=c[Math.floor(Math.random()*c.length)];
+  document.getElementById('ap-pw').value=p;
+  apToast('🎲 Password: '+p,'ok');
+}
+function apSendWA(){
+  const msg=window._apMsg||document.getElementById('ap-msg').value;
+  const ph=(window._apPhone||'').replace(/\D/g,'').replace(/^0/,'');
+  window.open(ph?`https://wa.me/92${ph}?text=${encodeURIComponent(msg)}`:`https://wa.me/?text=${encodeURIComponent(msg)}`,'_blank');
+}
+function apCopyMsg(){navigator.clipboard.writeText(document.getElementById('ap-msg').value).then(()=>apToast('📋 Copied!','ok'));}
+function apRender(){
+  const w=document.getElementById('ap-tbl');
+  if(!apUsers.length){w.innerHTML='<div class="ap-empty">Abhi koi customer nahi. Add karo!</div>';apStats();return;}
+  let h=`<table class="ap-tbl"><thead><tr><th>#</th><th>Name</th><th>Email</th><th>Password</th><th>Date</th><th>Actions</th></tr></thead><tbody>`;
+  apUsers.forEach((u,i)=>{h+=`<tr><td style="color:#6a6f88">${i+1}</td><td>${u.name}</td><td><span class="ap-ec">${u.email}</span></td><td><span class="ap-pc">${u.pass}</span></td><td style="font-size:0.75em">${u.date}</td><td><button class="ap-cp" onclick="apCopy(${i})">📋</button><button class="ap-del" onclick="apDel(${i})">🗑️</button></td></tr>`;});
+  h+='</tbody></table>';w.innerHTML=h;apStats();
+}
+function apCopy(i){const u=apUsers[i];navigator.clipboard.writeText(`Email: ${u.email}
+Password: ${u.pass}`);apToast('📋 Copied!','ok');}
+function apDel(i){if(!confirm(`"${apUsers[i].email}" delete?`))return;apUsers.splice(i,1);sessionStorage.setItem('mx_tmp',JSON.stringify(apUsers));apRender();apToast('✅ Removed!','ok');}
+function apStats(){const c=apUsers.filter(u=>u.role==='customer').length;document.getElementById('ap-s1').textContent=apUsers.length;document.getElementById('ap-s2').textContent=c;document.getElementById('ap-s3').textContent=c;}
+function apToast(msg,type){const t=document.getElementById('ap-toast');t.textContent=msg;t.className='show '+type;setTimeout(()=>{t.className='';},3500);}
+
+// ════════════════════════════════════════
+// NAV SCROLL
+// ════════════════════════════════════════
+window.addEventListener('scroll',()=>{
+  document.getElementById('site-nav').classList.toggle('scrolled',window.scrollY>60);
+});
+
+// REVEAL
+const ro=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});},{threshold:0.12});
+document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));
+
+// ════════════════════════════════════════
+// AR TOOL
+// ════════════════════════════════════════
+
+// ════════════════════════════════════════════
+// CANVAS SETUP
+// ════════════════════════════════════════════
+const canvas = document.getElementById('main-canvas');
+const ctx = canvas.getContext('2d');
+let W = 780, H = 420;
+let userImage = null;
+let cameraStream = null;
+let cameraAnimFrame = null;
+let currentCarType = 'sedan';
+let currentSource = 'sample';
+let budgetPriority = 'balanced';
+let budgetSuggested = [];
+
+// Car anchor points (wheel positions) for user photos
+let carAnchors = { fw: {x:0.22, y:0.75}, rw: {x:0.72, y:0.75} };
+
+function resizeCanvas(){
+  const wrap = document.getElementById('canvas-wrap');
+  W = wrap.clientWidth - 4;
+  H = wrap.clientHeight - 4;
+  if(W < 200) W = 200;
+  if(H < 200) H = 200;
+  canvas.width = W;
+  canvas.height = H;
+  render();
+}
+
+// ════════════════════════════════════════════
+// STATE
+// ════════════════════════════════════════════
+const S = {
+  rimStyle:'stock', bodyKit:'none', spoiler:'none',
+  exhaust:'stock', underglow:'none', tint:0,
+  paintColor:'#cc3300', paintFinish:'solid',
+  lowered:false, coilover:false, brembo:false,
+  tireFat:false, tirPerf:false,
+  hoodCarbon:false, hoodVented:false,
+  diffuser:false, roofRack:false,
+  drl:false, angel:false, ledHead:false, ledTail:false,
+  smokedTail:false, fog:false, interiorRgb:false, indicatorLed:false,
+  stripe:false, wrap:false, ppf:false, ceramic:false,
+  airFilter:false, coldIntake:false, turbo:false, ecu:false,
+  intercooler:false, nos:false, alarm:false, dashcam:false,
+  // Interior
+  seatLeather:false, seatSport:false, seatRacing:false, seatHeated:false,
+  steerSport:false, steerCarbon:false, steerFlat:false, steerNardi:false,
+  android7:false, android10:false, digitalDash:false, hudDisplay:false,
+  ambientStd:false, ambientRgb:false, roofLight:false, footwellLed:false,
+  audioStd:false, audioSub:false, audioPremium:false, amplifier:false,
+  carbonTrim:false, woodTrim:false, floorMats:false, gearKnob:false, sportPedals:false, rollCage:false,
+  paintChanged:false,
+};
+
+const PRICES = {
+  'rim-sport':35000,'rim-racing':55000,'rim-luxury':80000,'rim-mesh':65000,'rim-forged':120000,
+  'bodykit-std':35000,'bodykit-full':65000,'bodykit-wide':95000,
+  'spoiler-lip':12000,'spoiler-sport':25000,'spoiler-gt':45000,
+  'exhaust-single':30000,'exhaust-dual':45000,'exhaust-quad':70000,
+  'underglow':15000,'tint-light':6000,'tint-med':8000,'tint-dark':10000,
+  'lowered':35000,'coilover':65000,'brembo':55000,'tire-fat':40000,'tire-perf':25000,
+  'hood-carbon':45000,'hood-vented':35000,'diffuser':22000,'roof-rack':18000,
+  'drl':12000,'angel':18000,'led-head':25000,'led-tail':20000,'smoked-tail':12000,
+  'fog':10000,'interior-rgb':15000,'indicator-led':8000,
+  'stripe':8000,'wrap':45000,'ppf':45000,'ceramic':18000,
+  'air-filter':8000,'cold-intake':18000,'turbo':95000,'ecu':25000,
+  'intercooler':45000,'nos':55000,'alarm':22000,'dashcam':18000,'paint':15000,
+  'seat-leather':40000,'seat-sport':55000,'seat-racing':75000,'seat-heated':22000,
+  'steer-sport':12000,'steer-carbon':25000,'steer-flat':20000,'steer-nardi':35000,
+  'android-7':18000,'android-10':28000,'digital-dash':55000,'hud':18000,
+  'ambient-std':8000,'ambient-rgb':15000,'roof-light':12000,'footwell-led':6000,
+  'audio-std':25000,'audio-sub':18000,'audio-premium':65000,'amplifier':22000,
+  'carbon-trim':20000,'wood-trim':18000,'floor-mats':8000,'gear-knob':6000,'pedals':8000,'roll-cage':45000,
+};
+
+// ════════════════════════════════════════════
+// RENDER ENGINE
+// ════════════════════════════════════════════
+function render(){
+  ctx.clearRect(0,0,W,H);
+  if(currentSource === 'sample' || currentSource === 'camera-captured'){
+    drawSampleCar();
+  } else if(currentSource === 'photo' && userImage){
+    drawUserPhoto();
+  }
+  updateTags();
+  updateSummary();
+}
+
+// ──────────────────────────────────────────
+// SAMPLE CAR DRAWING ENGINE
+// ──────────────────────────────────────────
+function drawSampleCar(){
+  // Background gradient
+  const bgGrad = ctx.createLinearGradient(0,0,0,H);
+  bgGrad.addColorStop(0,'#0a0c1a');
+  bgGrad.addColorStop(0.6,'#0d1020');
+  bgGrad.addColorStop(1,'#07080f');
+  ctx.fillStyle = bgGrad;
+  ctx.fillRect(0,0,W,H);
+
+  // Grid lines
+  ctx.strokeStyle = 'rgba(61,127,255,0.04)';
+  ctx.lineWidth = 1;
+  for(let x=0;x<W;x+=40){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}
+  for(let y=0;y<H;y+=40){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
+
+  const cars = {sedan:drawSedan, suv:drawSUV, sports:drawSports, hatch:drawHatchback, pickup:drawPickup};
+  (cars[currentCarType]||drawSedan)();
+}
+
+function drawUserPhoto(){
+  if(!userImage) return;
+  ctx.save();
+  ctx.globalAlpha = 1;
+  const iAR = userImage.width / userImage.height;
+  const cAR = W / H;
+  let dw, dh, dx, dy;
+  if(iAR > cAR){ dh=H; dw=H*iAR; dx=(W-dw)/2; dy=0; }
+  else { dw=W; dh=W/iAR; dx=0; dy=(H-dh)/2; }
+  ctx.drawImage(userImage, dx, dy, dw, dh);
+  ctx.restore();
+  // Dim overlay
+  ctx.fillStyle='rgba(7,8,15,0.25)';
+  ctx.fillRect(0,0,W,H);
+  // Draw mods as AR overlay
+  drawPhotoMods(dx,dy,dw,dh);
+}
+
+function drawPhotoMods(dx,dy,dw,dh){
+  // Calculate wheel positions from anchors
+  const fwX = dx + dw*carAnchors.fw.x;
+  const fwY = dy + dh*carAnchors.fw.y;
+  const rwX = dx + dw*carAnchors.rw.x;
+  const rwY = dy + dh*carAnchors.rw.y;
+  const wR = dh * 0.17;
+  const bodyY = dy + dh*0.35;
+  const bodyH = dh*0.42;
+  const carLeft = dx + dw*0.08;
+  const carRight = dx + dw*0.92;
+  const roofTop = dy + dh*0.1;
+
+  drawModsAtPositions(fwX, fwY, rwX, rwY, wR, carLeft, carRight, bodyY, bodyH, roofTop);
+}
+
+function getCarDimensions(carType){
+  // Returns normalized positions for each car type
+  const cx = W/2, cy = H/2;
+  const maps = {
+    sedan: { fwX:cx-W*0.22, fwY:cy+H*0.19, rwX:cx+W*0.22, rwY:cy+H*0.19, wR:H*0.15, bodyL:cx-W*0.34, bodyR:cx+W*0.34, bodyY:cy-H*0.08, bodyH:H*0.29, roofTop:cy-H*0.26 },
+    suv:   { fwX:cx-W*0.24, fwY:cy+H*0.17, rwX:cx+W*0.24, rwY:cy+H*0.17, wR:H*0.17, bodyL:cx-W*0.37, bodyR:cx+W*0.37, bodyY:cy-H*0.18, bodyH:H*0.36, roofTop:cy-H*0.32 },
+    sports:{ fwX:cx-W*0.24, fwY:cy+H*0.18, rwX:cx+W*0.24, rwY:cy+H*0.18, wR:H*0.14, bodyL:cx-W*0.35, bodyR:cx+W*0.35, bodyY:cy+H*0.0, bodyH:H*0.20, roofTop:cy-H*0.22 },
+    hatch: { fwX:cx-W*0.20, fwY:cy+H*0.19, rwX:cx+W*0.20, rwY:cy+H*0.19, wR:H*0.15, bodyL:cx-W*0.30, bodyR:cx+W*0.30, bodyY:cy-H*0.06, bodyH:H*0.26, roofTop:cy-H*0.23 },
+    pickup:{ fwX:cx-W*0.24, fwY:cy+H*0.16, rwX:cx+W*0.26, rwY:cy+H*0.16, wR:H*0.18, bodyL:cx-W*0.38, bodyR:cx+W*0.38, bodyY:cy-H*0.10, bodyH:H*0.27, roofTop:cy-H*0.30 },
+  };
+  return maps[carType]||maps.sedan;
+}
+
+function drawModsAtPositions(fwX,fwY,rwX,rwY,wR,bodyL,bodyR,bodyY,bodyH,roofTop){
+  const bodyMid = (fwX+rwX)/2;
+  const bodyTop = bodyY;
+
+  // Under glow
+  if(S.underglow !== 'none'){
+    const gc = {orange:'rgba(255,107,0,',blue:'rgba(0,170,255,',purple:'rgba(170,0,255,'}[S.underglow]||'rgba(255,107,0,';
+    const glowGrad = ctx.createRadialGradient(bodyMid,fwY+wR*0.3,10,bodyMid,fwY+wR*0.3,(rwX-fwX)*0.6);
+    glowGrad.addColorStop(0,gc+'0.5)');
+    glowGrad.addColorStop(1,gc+'0)');
+    ctx.fillStyle=glowGrad;
+    ctx.fillRect(fwX-wR,fwY,rwX-fwX+wR*2,wR*0.8);
+  }
+
+  // WHEELS
+  drawWheel(fwX,fwY,wR,S.rimStyle);
+  drawWheel(rwX,rwY,wR,S.rimStyle);
+
+  // BREMBO calipers
+  if(S.brembo){
+    drawCaliper(fwX,fwY,wR,'#dd0000');
+    drawCaliper(rwX,rwY,wR,'#dd0000');
+  }
+
+  // BODY KIT overlays
+  if(S.bodyKit==='std'||S.bodyKit==='full'||S.bodyKit==='wide'){
+    const kitColor = darken(S.paintColor,0.5);
+    // Side skirts
+    ctx.fillStyle = kitColor;
+    ctx.strokeStyle = S.paintColor;
+    ctx.lineWidth = 1.5;
+    roundRect(ctx,fwX,fwY-wR*0.1,(rwX-fwX),wR*0.18,3);
+    ctx.fill(); ctx.stroke();
+    // Front bumper lip
+    if(S.bodyKit==='full'||S.bodyKit==='wide'){
+      ctx.fillStyle=kitColor;
+      roundRect(ctx,bodyL,fwY-wR*0.5,fwX-bodyL+wR*0.3,wR*0.35,4);
+      ctx.fill(); ctx.stroke();
+      // Rear bumper
+      roundRect(ctx,rwX-wR*0.3,rwY-wR*0.5,bodyR-rwX+wR*0.3,wR*0.35,4);
+      ctx.fill(); ctx.stroke();
+    }
+  }
+
+  // WIDE BODY flares
+  if(S.bodyKit==='wide'){
+    const fc = darken(S.paintColor,0.6);
+    ctx.fillStyle=fc;
+    ctx.strokeStyle=S.paintColor;
+    ctx.lineWidth=1.5;
+    // Front fender
+    ctx.beginPath();ctx.ellipse(fwX,fwY-wR*0.15,wR*1.0,wR*0.28,0,0,Math.PI*2);ctx.fill();ctx.stroke();
+    // Rear fender
+    ctx.beginPath();ctx.ellipse(rwX,rwY-wR*0.15,wR*1.0,wR*0.28,0,0,Math.PI*2);ctx.fill();ctx.stroke();
+  }
+
+  // DIFFUSER
+  if(S.diffuser){
+    ctx.fillStyle='#111';ctx.strokeStyle='#ff6b00';ctx.lineWidth=1;
+    roundRect(ctx,rwX+wR*0.1,rwY-wR*0.35,wR*0.8,wR*0.28,3);
+    ctx.fill();ctx.stroke();
+    for(let i=1;i<4;i++){ctx.beginPath();ctx.moveTo(rwX+wR*0.1+i*wR*0.2,rwY-wR*0.35);ctx.lineTo(rwX+wR*0.1+i*wR*0.2,rwY-wR*0.07);ctx.strokeStyle='rgba(255,107,0,0.5)';ctx.stroke();}
+  }
+
+  // SPOILER
+  if(S.spoiler!=='none') drawSpoiler(S.spoiler,bodyMid,bodyTop,bodyR,rwX,roofTop,S.paintColor);
+
+  // HOOD CARBON / VENTED
+  if(S.hoodCarbon){
+    ctx.fillStyle='rgba(0,0,0,0.55)';
+    const hoodX=bodyL+((bodyR-bodyL)*0.35), hoodW=(bodyR-bodyL)*0.45, hoodY=bodyY, hoodH=bodyH*0.35;
+    roundRect(ctx,hoodX,hoodY,hoodW,hoodH,4);ctx.fill();
+    // Carbon pattern
+    ctx.strokeStyle='rgba(80,80,80,0.3)';ctx.lineWidth=0.5;
+    for(let ci=0;ci<hoodW;ci+=6){ctx.beginPath();ctx.moveTo(hoodX+ci,hoodY);ctx.lineTo(hoodX+ci,hoodY+hoodH);ctx.stroke();}
+    for(let ri=0;ri<hoodH;ri+=6){ctx.beginPath();ctx.moveTo(hoodX,hoodY+ri);ctx.lineTo(hoodX+hoodW,hoodY+ri);ctx.stroke();}
+  }
+  if(S.hoodVented){
+    const hoodX=bodyL+((bodyR-bodyL)*0.4), hoodY=bodyY+bodyH*0.05;
+    for(let v=0;v<3;v++){
+      ctx.fillStyle='#111';ctx.strokeStyle='rgba(255,107,0,0.6)';ctx.lineWidth=1;
+      roundRect(ctx,hoodX,hoodY+v*14,bodyR-bodyL-((bodyR-bodyL)*0.4)-20,8,2);ctx.fill();ctx.stroke();
+    }
+  }
+
+  // ROOF RACK
+  if(S.roofRack){
+    const rrY=roofTop-8, rrW=(rwX-fwX)*0.7, rrX=bodyMid-rrW/2;
+    ctx.strokeStyle='#555';ctx.lineWidth=3;ctx.fillStyle='#333';
+    roundRect(ctx,rrX,rrY,rrW,5,2);ctx.fill();ctx.stroke();
+    for(let p=0;p<4;p++){ctx.fillStyle='#444';ctx.fillRect(rrX+rrW*0.15+p*(rrW*0.22)-2,rrY,4,14);}
+  }
+
+  // HEADLIGHTS glow
+  const hlX = bodyL+8, hlY = bodyY+bodyH*0.12;
+  if(S.drl){ drawLightStrip(hlX, hlY, 30, 5, '#ffee00', 0.8); }
+  if(S.ledHead){ drawLightGlow(hlX+12, hlY+8, 14, '#ffffcc', 0.6); }
+  if(S.angel){ ctx.strokeStyle='rgba(180,220,255,0.7)';ctx.lineWidth=2;ctx.beginPath();ctx.arc(hlX+12,hlY+10,9,0,Math.PI*2);ctx.stroke(); }
+  if(S.fog){ drawLightGlow(hlX+5, bodyY+bodyH*0.7, 10, '#ffcc00', 0.5); }
+
+  // TAILLIGHTS glow
+  const tlX = bodyR-40, tlY = bodyY+bodyH*0.12;
+  if(S.ledTail){ drawLightStrip(tlX, tlY, 30, 5, '#ff0000', 0.8); }
+  if(S.smokedTail){ ctx.fillStyle='rgba(0,0,0,0.5)';ctx.fillRect(tlX,tlY-4,32,bodyH*0.25); }
+
+  // EXHAUST
+  if(S.exhaust!=='stock') drawExhaust(S.exhaust, rwX, rwY, wR);
+
+  // PAINT / STRIPE
+  if(S.stripe){
+    ctx.save();ctx.strokeStyle='rgba(255,255,255,0.5)';ctx.lineWidth=14;
+    ctx.setLineDash([]);
+    ctx.beginPath();ctx.moveTo(bodyMid-7,roofTop);ctx.lineTo(bodyMid-7,fwY-wR*0.1);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(bodyMid+7,roofTop);ctx.lineTo(bodyMid+7,fwY-wR*0.1);ctx.stroke();
+    ctx.restore();
+  }
+}
+
+// ──────────────────────────────────────────
+// WHEEL DRAWING
+// ──────────────────────────────────────────
+function drawWheel(cx,cy,r,style){
+  // Tire
+  ctx.save();
+  const tireGrad = ctx.createRadialGradient(cx,cy,r*0.3,cx,cy,r);
+  tireGrad.addColorStop(0,'#2a2a2a');tireGrad.addColorStop(1,'#0a0a0a');
+  ctx.fillStyle=tireGrad;
+  ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.fill();
+  ctx.strokeStyle='rgba(255,255,255,0.08)';ctx.lineWidth=2;ctx.stroke();
+
+  // Wide tire effect
+  if(S.tireFat){ ctx.strokeStyle='rgba(50,50,50,0.8)';ctx.lineWidth=8;ctx.stroke(); }
+
+  // Rim
+  const rimR = r*0.72;
+  const styles = {
+    stock: ()=>drawRimStock(cx,cy,rimR),
+    sport: ()=>drawRimSport(cx,cy,rimR),
+    racing:()=>drawRimRacing(cx,cy,rimR),
+    luxury:()=>drawRimLuxury(cx,cy,rimR),
+    mesh:  ()=>drawRimMesh(cx,cy,rimR),
+    forged:()=>drawRimForged(cx,cy,rimR),
+  };
+  (styles[style]||styles.stock)();
+
+  // Center cap
+  ctx.fillStyle='#1a1a1a';ctx.strokeStyle='#555';ctx.lineWidth=1;
+  ctx.beginPath();ctx.arc(cx,cy,r*0.12,0,Math.PI*2);ctx.fill();ctx.stroke();
+  ctx.restore();
+}
+
+function drawRimStock(cx,cy,r){
+  const g=ctx.createRadialGradient(cx,cy,r*0.1,cx,cy,r);
+  g.addColorStop(0,'#555');g.addColorStop(1,'#1a1a1a');
+  ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.fill();
+  ctx.strokeStyle='#555';ctx.lineWidth=2;
+  for(let i=0;i<8;i++){
+    const a=i/8*Math.PI*2;
+    ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+Math.cos(a)*r,cy+Math.sin(a)*r);ctx.stroke();
+  }
+}
+function drawRimSport(cx,cy,r){
+  ctx.fillStyle='#1a1a30';ctx.strokeStyle='#6688ff';ctx.lineWidth=2;
+  ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.fill();ctx.stroke();
+  ctx.strokeStyle='#aabbff';ctx.lineWidth=3.5;
+  for(let i=0;i<10;i++){
+    const a=i/10*Math.PI*2;
+    ctx.beginPath();ctx.moveTo(cx+Math.cos(a)*r*0.2,cy+Math.sin(a)*r*0.2);
+    ctx.lineTo(cx+Math.cos(a)*r*0.9,cy+Math.sin(a)*r*0.9);ctx.stroke();
+  }
+  ctx.strokeStyle='#4455cc';ctx.lineWidth=1.5;
+  ctx.beginPath();ctx.arc(cx,cy,r*0.88,0,Math.PI*2);ctx.stroke();
+}
+function drawRimRacing(cx,cy,r){
+  ctx.fillStyle='#0f0f0f';ctx.strokeStyle='#ff6b00';ctx.lineWidth=2.5;
+  ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.fill();ctx.stroke();
+  // Star pattern
+  ctx.fillStyle='#1a1a1a';ctx.strokeStyle='#ff6b00';ctx.lineWidth=1.5;
+  const pts=5;
+  for(let i=0;i<pts;i++){
+    const a=i/pts*Math.PI*2-Math.PI/2;
+    const a2=(i+0.5)/pts*Math.PI*2-Math.PI/2;
+    ctx.beginPath();
+    ctx.moveTo(cx+Math.cos(a)*r*0.18,cy+Math.sin(a)*r*0.18);
+    ctx.lineTo(cx+Math.cos(a)*r*0.85,cy+Math.sin(a)*r*0.85);
+    ctx.lineTo(cx+Math.cos(a2)*r*0.5,cy+Math.sin(a2)*r*0.5);
+    ctx.closePath();ctx.fill();ctx.stroke();
+  }
+  ctx.strokeStyle='rgba(255,107,0,0.4)';ctx.lineWidth=1;
+  ctx.beginPath();ctx.arc(cx,cy,r*0.88,0,Math.PI*2);ctx.stroke();
+}
+function drawRimLuxury(cx,cy,r){
+  const g=ctx.createRadialGradient(cx-r*0.2,cy-r*0.2,0,cx,cy,r);
+  g.addColorStop(0,'#eee');g.addColorStop(0.5,'#bbb');g.addColorStop(1,'#888');
+  ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.fill();
+  ctx.strokeStyle='#ddd';ctx.lineWidth=2.5;
+  for(let i=0;i<12;i++){
+    const a=i/12*Math.PI*2;
+    ctx.beginPath();ctx.moveTo(cx+Math.cos(a)*r*0.2,cy+Math.sin(a)*r*0.2);
+    ctx.lineTo(cx+Math.cos(a)*r*0.88,cy+Math.sin(a)*r*0.88);ctx.stroke();
+  }
+  ctx.fillStyle='#ccc';ctx.strokeStyle='#aaa';ctx.lineWidth=1;
+  ctx.beginPath();ctx.arc(cx,cy,r*0.9,0,Math.PI*2);ctx.stroke();
+}
+function drawRimMesh(cx,cy,r){
+  ctx.fillStyle='#111';ctx.strokeStyle='#555';ctx.lineWidth=1.5;
+  ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.fill();ctx.stroke();
+  for(let i=0;i<16;i++){
+    const a1=i/16*Math.PI*2, a2=(i+0.5)/16*Math.PI*2;
+    ctx.strokeStyle='#444';ctx.lineWidth=1;
+    ctx.beginPath();ctx.moveTo(cx+Math.cos(a1)*r*0.15,cy+Math.sin(a1)*r*0.15);
+    ctx.lineTo(cx+Math.cos(a2)*r*0.85,cy+Math.sin(a2)*r*0.85);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(cx+Math.cos(a2)*r*0.15,cy+Math.sin(a2)*r*0.15);
+    ctx.lineTo(cx+Math.cos(a1)*r*0.85,cy+Math.sin(a1)*r*0.85);ctx.stroke();
+  }
+  ctx.strokeStyle='rgba(100,100,100,0.5)';ctx.lineWidth=2;
+  for(let ring=0.3;ring<=0.9;ring+=0.2){ctx.beginPath();ctx.arc(cx,cy,r*ring,0,Math.PI*2);ctx.stroke();}
+}
+function drawRimForged(cx,cy,r){
+  ctx.fillStyle='#0a0a0a';ctx.strokeStyle='#888';ctx.lineWidth=2;
+  ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.fill();ctx.stroke();
+  const spokes=7;
+  for(let i=0;i<spokes;i++){
+    const a=i/spokes*Math.PI*2;
+    const a2=(i+0.4)/spokes*Math.PI*2;
+    ctx.fillStyle='#1e1e1e';ctx.strokeStyle='#666';ctx.lineWidth=1.5;
+    ctx.beginPath();
+    ctx.moveTo(cx+Math.cos(a)*r*0.15,cy+Math.sin(a)*r*0.15);
+    ctx.lineTo(cx+Math.cos(a)*r*0.9,cy+Math.sin(a)*r*0.9);
+    ctx.lineTo(cx+Math.cos(a2)*r*0.9,cy+Math.sin(a2)*r*0.9);
+    ctx.lineTo(cx+Math.cos(a2)*r*0.15,cy+Math.sin(a2)*r*0.15);
+    ctx.closePath();ctx.fill();ctx.stroke();
+  }
+  // Gold accent ring
+  ctx.strokeStyle='#aa8800';ctx.lineWidth=2;
+  ctx.beginPath();ctx.arc(cx,cy,r*0.85,0,Math.PI*2);ctx.stroke();
+}
+
+function drawCaliper(cx,cy,r,color){
+  ctx.save();ctx.fillStyle=color;ctx.strokeStyle='#fff';ctx.lineWidth=0.5;
+  ctx.beginPath();ctx.arc(cx,cy-r*0.55,r*0.22,0,Math.PI*2);ctx.fill();ctx.stroke();
+  ctx.restore();
+}
+
+// ──────────────────────────────────────────
+// SPOILER DRAWING
+// ──────────────────────────────────────────
+function drawSpoiler(type,bodyMid,bodyTop,bodyR,rwX,roofTop,color){
+  const dark=darken(color,0.5);
+  ctx.save();
+  if(type==='lip'){
+    ctx.fillStyle=dark;ctx.strokeStyle=color;ctx.lineWidth=1.5;
+    roundRect(ctx,bodyR-60,bodyTop-8,55,8,3);ctx.fill();ctx.stroke();
+  } else if(type==='sport'){
+    ctx.fillStyle=dark;ctx.strokeStyle=color;ctx.lineWidth=2;
+    // Base
+    roundRect(ctx,bodyR-80,roofTop-16,78,10,2);ctx.fill();ctx.stroke();
+    // Supports
+    ctx.fillRect(bodyR-70,roofTop-16,8,20);ctx.stroke();
+    ctx.fillRect(bodyR-30,roofTop-16,8,20);ctx.stroke();
+    // Upper blade
+    roundRect(ctx,bodyR-84,roofTop-26,84,8,2);ctx.fill();ctx.stroke();
+  } else if(type==='gt'){
+    ctx.fillStyle='#111';ctx.strokeStyle='#ff6b00';ctx.lineWidth=2;
+    // Upper wing
+    roundRect(ctx,bodyR-110,roofTop-38,108,10,3);ctx.fill();ctx.stroke();
+    // Uprights
+    ctx.lineWidth=1.5;
+    ctx.beginPath();ctx.moveTo(bodyR-90,roofTop-28);ctx.lineTo(bodyR-88,roofTop);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(bodyR-28,roofTop-28);ctx.lineTo(bodyR-26,roofTop);ctx.stroke();
+    // Lower plate
+    roundRect(ctx,bodyR-95,roofTop-8,88,8,2);ctx.fill();ctx.stroke();
+    // Accent line on wing
+    ctx.strokeStyle='rgba(255,107,0,0.5)';ctx.lineWidth=1;
+    ctx.beginPath();ctx.moveTo(bodyR-108,roofTop-33);ctx.lineTo(bodyR-4,roofTop-33);ctx.stroke();
+  }
+  ctx.restore();
+}
+
+// ──────────────────────────────────────────
+// EXHAUST DRAWING
+// ──────────────────────────────────────────
+function drawExhaust(type,rwX,rwY,wR){
+  ctx.save();
+  const ex=rwX+wR*0.3, ey=rwY-wR*0.12;
+  if(type==='single'){
+    ctx.fillStyle='#333';ctx.strokeStyle='#666';ctx.lineWidth=1.5;
+    roundRect(ctx,ex,ey,wR*0.45,wR*0.22,wR*0.11);ctx.fill();ctx.stroke();
+    ctx.fillStyle='#1a1a1a';ctx.beginPath();ctx.ellipse(ex+wR*0.22,ey+wR*0.11,wR*0.08,wR*0.08,0,0,Math.PI*2);ctx.fill();
+  } else if(type==='dual'){
+    for(let i=0;i<2;i++){
+      ctx.fillStyle='#444';ctx.strokeStyle='#666';ctx.lineWidth=1.5;
+      roundRect(ctx,ex,ey+i*(wR*0.15+4),wR*0.4,wR*0.15,wR*0.07);ctx.fill();ctx.stroke();
+      ctx.fillStyle='#1a1a1a';ctx.beginPath();ctx.ellipse(ex+wR*0.2,ey+wR*0.075+i*(wR*0.15+4),wR*0.06,wR*0.06,0,0,Math.PI*2);ctx.fill();
+    }
+  } else if(type==='quad'){
+    for(let r=0;r<2;r++)for(let c=0;c<2;c++){
+      ctx.fillStyle='#555';ctx.strokeStyle='#ff6b00';ctx.lineWidth=1.5;
+      roundRect(ctx,ex+c*(wR*0.23+3),ey+r*(wR*0.14+3),wR*0.22,wR*0.14,wR*0.07);ctx.fill();ctx.stroke();
+      ctx.fillStyle='#111';ctx.beginPath();ctx.ellipse(ex+c*(wR*0.23+3)+wR*0.11,ey+r*(wR*0.14+3)+wR*0.07,wR*0.05,wR*0.05,0,0,Math.PI*2);ctx.fill();
+    }
+  }
+  ctx.restore();
+}
+
+// ──────────────────────────────────────────
+// LIGHT HELPERS
+// ──────────────────────────────────────────
+function drawLightStrip(x,y,w,h,color,alpha){
+  ctx.save();ctx.globalAlpha=alpha;
+  ctx.fillStyle=color;roundRect(ctx,x,y,w,h,h/2);ctx.fill();
+  ctx.shadowBlur=12;ctx.shadowColor=color;ctx.fill();
+  ctx.restore();
+}
+function drawLightGlow(x,y,r,color,alpha){
+  const g=ctx.createRadialGradient(x,y,0,x,y,r*2);
+  g.addColorStop(0,color.replace(')',`,${alpha})`).replace('rgb','rgba'));
+  g.addColorStop(1,'rgba(0,0,0,0)');
+  ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r*2,0,Math.PI*2);ctx.fill();
+}
+
+// ──────────────────────────────────────────
+// SAMPLE CAR DRAWINGS
+// ──────────────────────────────────────────
+function drawSedan(){
+  const cx=W/2, cy=H/2;
+  const dim = getCarDimensions('sedan');
+  const c=S.paintColor, dark=darken(c,0.65), mid=darken(c,0.8);
+
+  // Shadow
+  drawShadow(cx,dim.fwY+dim.wR*0.9,(dim.rwX-dim.fwX)+dim.wR*2,18);
+
+  // Main body
+  drawCarBody(c,dark,mid,dim,S.paintFinish,S.tint,'sedan');
+
+  // Mods
+  drawModsAtPositions(dim.fwX,dim.fwY,dim.rwX,dim.rwY,dim.wR,dim.bodyL,dim.bodyR,dim.bodyY,dim.bodyH,dim.roofTop);
+}
+
+function drawSUV(){
+  const dim = getCarDimensions('suv');
+  const c=S.paintColor, dark=darken(c,0.65), mid=darken(c,0.8);
+  drawShadow(W/2,dim.fwY+dim.wR*0.85,(dim.rwX-dim.fwX)+dim.wR*2.2,20);
+  drawCarBody(c,dark,mid,dim,S.paintFinish,S.tint,'suv');
+  drawModsAtPositions(dim.fwX,dim.fwY,dim.rwX,dim.rwY,dim.wR,dim.bodyL,dim.bodyR,dim.bodyY,dim.bodyH,dim.roofTop);
+}
+
+function drawSports(){
+  const dim = getCarDimensions('sports');
+  const c=S.paintColor, dark=darken(c,0.65), mid=darken(c,0.8);
+  drawShadow(W/2,dim.fwY+dim.wR*0.85,(dim.rwX-dim.fwX)+dim.wR*2,14);
+  drawCarBody(c,dark,mid,dim,S.paintFinish,S.tint,'sports');
+  drawModsAtPositions(dim.fwX,dim.fwY,dim.rwX,dim.rwY,dim.wR,dim.bodyL,dim.bodyR,dim.bodyY,dim.bodyH,dim.roofTop);
+}
+
+function drawHatchback(){
+  const dim = getCarDimensions('hatch');
+  const c=S.paintColor, dark=darken(c,0.65), mid=darken(c,0.8);
+  drawShadow(W/2,dim.fwY+dim.wR*0.85,(dim.rwX-dim.fwX)+dim.wR*2,16);
+  drawCarBody(c,dark,mid,dim,S.paintFinish,S.tint,'hatch');
+  drawModsAtPositions(dim.fwX,dim.fwY,dim.rwX,dim.rwY,dim.wR,dim.bodyL,dim.bodyR,dim.bodyY,dim.bodyH,dim.roofTop);
+}
+
+function drawPickup(){
+  const dim = getCarDimensions('pickup');
+  const c=S.paintColor, dark=darken(c,0.65), mid=darken(c,0.8);
+  drawShadow(W/2,dim.fwY+dim.wR*0.85,(dim.rwX-dim.fwX)+dim.wR*2.5,22);
+  drawCarBody(c,dark,mid,dim,S.paintFinish,S.tint,'pickup');
+  drawModsAtPositions(dim.fwX,dim.fwY,dim.rwX,dim.rwY,dim.wR,dim.bodyL,dim.bodyR,dim.bodyY,dim.bodyH,dim.roofTop);
+}
+
+function drawShadow(cx,y,w,h){
+  const g=ctx.createRadialGradient(cx,y,0,cx,y,w/2);
+  g.addColorStop(0,'rgba(0,0,0,0.6)');g.addColorStop(1,'rgba(0,0,0,0)');
+  ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(cx,y,w/2,h,0,0,Math.PI*2);ctx.fill();
+}
+
+function drawCarBody(c,dark,mid,dim,finish,tint,type){
+  const {fwX,fwY,rwX,rwY,wR,bodyL,bodyR,bodyY,bodyH,roofTop}=dim;
+  const bodyMid=(fwX+rwX)/2;
+  const bodyW=bodyR-bodyL;
+
+  // Body fill color/finish
+  let bodyFill;
+  if(finish==='carbon'){bodyFill='#1a1a1a';}
+  else if(finish==='chrome'){const g=ctx.createLinearGradient(bodyL,bodyY,bodyR,bodyY+bodyH);g.addColorStop(0,'#eee');g.addColorStop(0.3,'#ccc');g.addColorStop(0.7,'#aaa');g.addColorStop(1,'#888');bodyFill=g;}
+  else {
+    const g=ctx.createLinearGradient(bodyL,bodyY,bodyR,bodyY+bodyH);
+    if(finish==='metallic'){g.addColorStop(0,lighten(c,0.3));g.addColorStop(0.3,c);g.addColorStop(0.7,dark);g.addColorStop(1,darken(c,0.4));}
+    else if(finish==='matte'){g.addColorStop(0,c);g.addColorStop(1,dark);}
+    else if(finish==='pearl'){g.addColorStop(0,lighten(c,0.4));g.addColorStop(0.5,c);g.addColorStop(1,dark);}
+    else {g.addColorStop(0,lighten(c,0.15));g.addColorStop(1,dark);}
+    bodyFill=g;
+  }
+
+  // TYPE-SPECIFIC SHAPES
+  ctx.save();
+  ctx.fillStyle=bodyFill;
+  ctx.strokeStyle='rgba(255,255,255,0.07)';ctx.lineWidth=1;
+
+  if(type==='sedan'){
+    // Lower body
+    ctx.beginPath();ctx.moveTo(bodyL+8,bodyY+bodyH);ctx.lineTo(bodyL,bodyY+bodyH*0.6);ctx.lineTo(bodyL+bodyW*0.1,bodyY);ctx.lineTo(bodyR-bodyW*0.1,bodyY);ctx.lineTo(bodyR,bodyY+bodyH*0.6);ctx.lineTo(bodyR-8,bodyY+bodyH);ctx.closePath();ctx.fill();ctx.stroke();
+    // Roof
+    const rfGrad=ctx.createLinearGradient(bodyMid-bodyW*0.2,roofTop,bodyMid+bodyW*0.2,bodyY);
+    rfGrad.addColorStop(0,mid);rfGrad.addColorStop(1,dark);
+    ctx.fillStyle=rfGrad;
+    ctx.beginPath();ctx.moveTo(bodyL+bodyW*0.1,bodyY);ctx.lineTo(bodyMid-bodyW*0.22,roofTop);ctx.lineTo(bodyMid+bodyW*0.22,roofTop);ctx.lineTo(bodyR-bodyW*0.1,bodyY);ctx.closePath();ctx.fill();ctx.stroke();
+    // Windows
+    const winTint=tint>0?`rgba(0,0,0,${tint})`:'rgba(150,210,255,0.22)';
+    ctx.fillStyle=winTint;ctx.strokeStyle='rgba(255,255,255,0.12)';ctx.lineWidth=1;
+    ctx.beginPath();ctx.moveTo(bodyL+bodyW*0.12,bodyY-2);ctx.lineTo(bodyMid-bodyW*0.21,roofTop+4);ctx.lineTo(bodyMid-3,roofTop+4);ctx.lineTo(bodyMid-3,bodyY-2);ctx.closePath();ctx.fill();ctx.stroke();
+    ctx.beginPath();ctx.moveTo(bodyMid+3,bodyY-2);ctx.lineTo(bodyMid+3,roofTop+4);ctx.lineTo(bodyMid+bodyW*0.21,roofTop+4);ctx.lineTo(bodyR-bodyW*0.12,bodyY-2);ctx.closePath();ctx.fill();ctx.stroke();
+    // Window line
+    ctx.strokeStyle='rgba(0,0,0,0.2)';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(bodyMid,bodyY);ctx.lineTo(bodyMid,roofTop+4);ctx.stroke();
+    // Headlight
+    ctx.fillStyle='rgba(255,250,200,0.7)';ctx.strokeStyle='rgba(255,255,255,0.3)';ctx.lineWidth=1;
+    roundRect(ctx,bodyL+2,bodyY+bodyH*0.1,26,14,4);ctx.fill();ctx.stroke();
+    // Taillight
+    ctx.fillStyle='rgba(200,0,0,0.75)';ctx.strokeStyle='rgba(255,0,0,0.3)';ctx.lineWidth=1;
+    roundRect(ctx,bodyR-28,bodyY+bodyH*0.1,26,14,4);ctx.fill();ctx.stroke();
+    // Door lines
+    ctx.strokeStyle='rgba(0,0,0,0.25)';ctx.lineWidth=1;
+    ctx.beginPath();ctx.moveTo(bodyMid,bodyY);ctx.lineTo(bodyMid,bodyY+bodyH);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(bodyL+bodyW*0.12,bodyY+bodyH*0.45);ctx.lineTo(bodyR-bodyW*0.12,bodyY+bodyH*0.45);ctx.stroke();
+    // Handles
+    ctx.fillStyle='rgba(255,255,255,0.2)';roundRect(ctx,bodyL+bodyW*0.15,bodyY+bodyH*0.38,22,5,3);ctx.fill();
+    ctx.fillStyle='rgba(255,255,255,0.2)';roundRect(ctx,bodyMid+bodyW*0.05,bodyY+bodyH*0.38,22,5,3);ctx.fill();
+  }
+  else if(type==='suv'){
+    // Taller body
+    ctx.beginPath();ctx.moveTo(bodyL+6,bodyY+bodyH);ctx.lineTo(bodyL,bodyY+bodyH*0.3);ctx.lineTo(bodyL+bodyW*0.06,bodyY);ctx.lineTo(bodyR-bodyW*0.06,bodyY);ctx.lineTo(bodyR,bodyY+bodyH*0.3);ctx.lineTo(bodyR-6,bodyY+bodyH);ctx.closePath();ctx.fill();ctx.stroke();
+    // Flat roof
+    const rfG=ctx.createLinearGradient(0,roofTop,0,bodyY);rfG.addColorStop(0,mid);rfG.addColorStop(1,dark);ctx.fillStyle=rfG;
+    roundRect(ctx,bodyL+bodyW*0.05,roofTop,bodyW*0.9,bodyY-roofTop+2,3);ctx.fill();ctx.stroke();
+    // Windows
+    const wt=tint>0?`rgba(0,0,0,${tint})`:'rgba(150,210,255,0.2)';ctx.fillStyle=wt;ctx.strokeStyle='rgba(255,255,255,0.1)';ctx.lineWidth=1;
+    roundRect(ctx,bodyL+bodyW*0.07,roofTop+2,bodyW*0.38,bodyY-roofTop-2,2);ctx.fill();ctx.stroke();
+    roundRect(ctx,bodyMid+2,roofTop+2,bodyW*0.38,bodyY-roofTop-2,2);ctx.fill();ctx.stroke();
+    // Lights
+    ctx.fillStyle='rgba(255,250,200,0.7)';roundRect(ctx,bodyL+2,bodyY+4,30,18,4);ctx.fill();
+    ctx.fillStyle='rgba(200,0,0,0.75)';roundRect(ctx,bodyR-32,bodyY+4,30,18,4);ctx.fill();
+    // Door lines + handles
+    ctx.strokeStyle='rgba(0,0,0,0.22)';ctx.lineWidth=1;
+    ctx.beginPath();ctx.moveTo(bodyMid,bodyY);ctx.lineTo(bodyMid,bodyY+bodyH);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(bodyL+bodyW*0.06,bodyY+bodyH*0.5);ctx.lineTo(bodyR-bodyW*0.06,bodyY+bodyH*0.5);ctx.stroke();
+    ctx.fillStyle='rgba(255,255,255,0.18)';roundRect(ctx,bodyL+bodyW*0.18,bodyY+bodyH*0.44,24,5,3);ctx.fill();
+    ctx.fillStyle='rgba(255,255,255,0.18)';roundRect(ctx,bodyMid+bodyW*0.06,bodyY+bodyH*0.44,24,5,3);ctx.fill();
+  }
+  else if(type==='sports'){
+    // Low sleek body
+    ctx.beginPath();ctx.moveTo(bodyL+10,bodyY+bodyH);ctx.lineTo(bodyL,bodyY+bodyH*0.7);ctx.lineTo(bodyL+bodyW*0.05,bodyY);ctx.lineTo(bodyR-bodyW*0.05,bodyY);ctx.lineTo(bodyR,bodyY+bodyH*0.7);ctx.lineTo(bodyR-10,bodyY+bodyH);ctx.closePath();ctx.fill();ctx.stroke();
+    // Sloped roof
+    const rfG=ctx.createLinearGradient(0,roofTop,0,bodyY);rfG.addColorStop(0,mid);rfG.addColorStop(1,dark);ctx.fillStyle=rfG;
+    ctx.beginPath();ctx.moveTo(bodyL+bodyW*0.15,bodyY);ctx.lineTo(bodyMid-bodyW*0.2,roofTop);ctx.lineTo(bodyMid+bodyW*0.2,roofTop);ctx.lineTo(bodyR-bodyW*0.08,bodyY);ctx.closePath();ctx.fill();ctx.stroke();
+    // Windshield
+    const wt=tint>0?`rgba(0,0,0,${tint})`:'rgba(150,220,255,0.28)';ctx.fillStyle=wt;
+    ctx.beginPath();ctx.moveTo(bodyL+bodyW*0.16,bodyY);ctx.lineTo(bodyMid-bodyW*0.19,roofTop+3);ctx.lineTo(bodyMid+bodyW*0.19,roofTop+3);ctx.lineTo(bodyR-bodyW*0.09,bodyY);ctx.closePath();ctx.fill();
+    ctx.strokeStyle='rgba(255,255,255,0.15)';ctx.lineWidth=1;ctx.stroke();
+    // Headlights - sporty slant
+    ctx.fillStyle='rgba(255,250,200,0.8)';ctx.strokeStyle='rgba(255,255,200,0.3)';ctx.lineWidth=1;
+    ctx.beginPath();ctx.moveTo(bodyL+2,bodyY+bodyH*0.1);ctx.lineTo(bodyL+bodyW*0.1,bodyY+bodyH*0.05);ctx.lineTo(bodyL+bodyW*0.1,bodyY+bodyH*0.22);ctx.lineTo(bodyL+2,bodyY+bodyH*0.25);ctx.closePath();ctx.fill();ctx.stroke();
+    // Taillights
+    ctx.fillStyle='rgba(220,0,0,0.8)';ctx.strokeStyle='rgba(255,0,0,0.3)';
+    ctx.beginPath();ctx.moveTo(bodyR-2,bodyY+bodyH*0.1);ctx.lineTo(bodyR-bodyW*0.1,bodyY+bodyH*0.05);ctx.lineTo(bodyR-bodyW*0.1,bodyY+bodyH*0.25);ctx.lineTo(bodyR-2,bodyY+bodyH*0.28);ctx.closePath();ctx.fill();ctx.stroke();
+    // Side scoop
+    ctx.strokeStyle='rgba(0,0,0,0.3)';ctx.lineWidth=1.5;
+    ctx.beginPath();ctx.moveTo(bodyL+bodyW*0.2,bodyY+bodyH*0.4);ctx.quadraticCurveTo(bodyMid,bodyY+bodyH*0.55,bodyR-bodyW*0.2,bodyY+bodyH*0.4);ctx.stroke();
+    // Door line
+    ctx.beginPath();ctx.moveTo(bodyL+bodyW*0.08,bodyY+bodyH*0.5);ctx.lineTo(bodyR-bodyW*0.08,bodyY+bodyH*0.5);ctx.stroke();
+  }
+  else if(type==='hatch'){
+    ctx.beginPath();ctx.moveTo(bodyL+8,bodyY+bodyH);ctx.lineTo(bodyL,bodyY+bodyH*0.5);ctx.lineTo(bodyL+bodyW*0.08,bodyY);ctx.lineTo(bodyR-bodyW*0.08,bodyY);ctx.lineTo(bodyR,bodyY+bodyH*0.5);ctx.lineTo(bodyR-8,bodyY+bodyH);ctx.closePath();ctx.fill();ctx.stroke();
+    // Hatch roof (vertical rear)
+    const rfG=ctx.createLinearGradient(0,roofTop,0,bodyY);rfG.addColorStop(0,mid);rfG.addColorStop(1,dark);ctx.fillStyle=rfG;
+    ctx.beginPath();ctx.moveTo(bodyL+bodyW*0.12,bodyY);ctx.lineTo(bodyMid-bodyW*0.2,roofTop);ctx.lineTo(bodyMid+bodyW*0.32,roofTop);ctx.lineTo(bodyR-bodyW*0.06,bodyY);ctx.closePath();ctx.fill();ctx.stroke();
+    const wt=tint>0?`rgba(0,0,0,${tint})`:'rgba(150,210,255,0.2)';ctx.fillStyle=wt;
+    ctx.beginPath();ctx.moveTo(bodyL+bodyW*0.13,bodyY-2);ctx.lineTo(bodyMid-bodyW*0.19,roofTop+3);ctx.lineTo(bodyMid-3,roofTop+3);ctx.lineTo(bodyMid-3,bodyY-2);ctx.closePath();ctx.fill();ctx.strokeStyle='rgba(255,255,255,0.1)';ctx.lineWidth=1;ctx.stroke();
+    ctx.beginPath();ctx.moveTo(bodyMid+3,bodyY-2);ctx.lineTo(bodyMid+3,roofTop+3);ctx.lineTo(bodyMid+bodyW*0.31,roofTop+3);ctx.lineTo(bodyR-bodyW*0.07,bodyY-2);ctx.closePath();ctx.fill();ctx.stroke();
+    ctx.fillStyle='rgba(255,250,200,0.7)';roundRect(ctx,bodyL+2,bodyY+bodyH*0.1,26,13,3);ctx.fill();
+    ctx.fillStyle='rgba(200,0,0,0.75)';roundRect(ctx,bodyR-28,bodyY+bodyH*0.1,26,13,3);ctx.fill();
+    ctx.strokeStyle='rgba(0,0,0,0.2)';ctx.lineWidth=1;
+    ctx.beginPath();ctx.moveTo(bodyMid,bodyY);ctx.lineTo(bodyMid,bodyY+bodyH);ctx.stroke();
+  }
+  else if(type==='pickup'){
+    // Cab
+    ctx.beginPath();ctx.moveTo(bodyL+6,bodyY+bodyH);ctx.lineTo(bodyL,bodyY+bodyH*0.2);ctx.lineTo(bodyL+bodyW*0.07,bodyY);ctx.lineTo(bodyL+bodyW*0.55,bodyY);ctx.lineTo(bodyL+bodyW*0.55,bodyY+bodyH*0.05);ctx.lineTo(bodyR,bodyY+bodyH*0.05);ctx.lineTo(bodyR,bodyY+bodyH);ctx.closePath();ctx.fill();ctx.stroke();
+    // Cab roof
+    const rfG=ctx.createLinearGradient(0,roofTop,0,bodyY);rfG.addColorStop(0,mid);rfG.addColorStop(1,dark);ctx.fillStyle=rfG;
+    roundRect(ctx,bodyL+bodyW*0.06,roofTop,bodyW*0.46,bodyY-roofTop+2,3);ctx.fill();ctx.stroke();
+    // Bed
+    ctx.fillStyle=dark;ctx.strokeStyle='rgba(255,255,255,0.05)';ctx.lineWidth=1;
+    ctx.fillRect(bodyL+bodyW*0.53,bodyY+bodyH*0.05,bodyW*0.47,bodyH);
+    // Bed rails
+    ctx.strokeStyle='rgba(255,255,255,0.15)';ctx.lineWidth=2;
+    ctx.beginPath();ctx.moveTo(bodyL+bodyW*0.53,bodyY+bodyH*0.05);ctx.lineTo(bodyR,bodyY+bodyH*0.05);ctx.stroke();
+    // Windows
+    const wt=tint>0?`rgba(0,0,0,${tint})`:'rgba(150,210,255,0.22)';ctx.fillStyle=wt;ctx.strokeStyle='rgba(255,255,255,0.12)';ctx.lineWidth=1;
+    roundRect(ctx,bodyL+bodyW*0.08,roofTop+2,bodyW*0.2,bodyY-roofTop-2,2);ctx.fill();ctx.stroke();
+    roundRect(ctx,bodyL+bodyW*0.31,roofTop+2,bodyW*0.2,bodyY-roofTop-2,2);ctx.fill();ctx.stroke();
+    ctx.fillStyle='rgba(255,250,200,0.7)';roundRect(ctx,bodyL+2,bodyY+bodyH*0.1,28,16,4);ctx.fill();
+    ctx.fillStyle='rgba(200,0,0,0.75)';roundRect(ctx,bodyR-30,bodyY+bodyH*0.1,28,16,4);ctx.fill();
+    ctx.strokeStyle='rgba(0,0,0,0.25)';ctx.lineWidth=1;
+    ctx.beginPath();ctx.moveTo(bodyL+bodyW*0.3,bodyY);ctx.lineTo(bodyL+bodyW*0.3,bodyY+bodyH);ctx.stroke();
+  }
+
+  // Body carbon pattern overlay
+  if(finish==='carbon'){
+    ctx.save();ctx.globalAlpha=0.15;ctx.strokeStyle='#444';ctx.lineWidth=0.5;
+    for(let ci=bodyL;ci<bodyR;ci+=8){ctx.beginPath();ctx.moveTo(ci,bodyY);ctx.lineTo(ci,bodyY+bodyH);ctx.stroke();}
+    for(let ri=bodyY;ri<bodyY+bodyH;ri+=8){ctx.beginPath();ctx.moveTo(bodyL,ri);ctx.lineTo(bodyR,ri);ctx.stroke();}
+    ctx.restore();
+  }
+
+  ctx.restore();
+}
+
+// ──────────────────────────────────────────
+// HELPERS
+// ──────────────────────────────────────────
+function roundRect(ctx,x,y,w,h,r){
+  ctx.beginPath();ctx.moveTo(x+r,y);ctx.lineTo(x+w-r,y);ctx.quadraticCurveTo(x+w,y,x+w,y+r);ctx.lineTo(x+w,y+h-r);ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);ctx.lineTo(x+r,y+h);ctx.quadraticCurveTo(x,y+h,x,y+h-r);ctx.lineTo(x,y+r);ctx.quadraticCurveTo(x,y,x+r,y);ctx.closePath();
+}
+function darken(hex,f){
+  try{const r=parseInt(hex.slice(1,3),16),g=parseInt(hex.slice(3,5),16),b=parseInt(hex.slice(5,7),16);return `rgb(${Math.round(r*f)},${Math.round(g*f)},${Math.round(b*f)})`;}catch(e){return hex;}
+}
+function lighten(hex,f){
+  try{const r=parseInt(hex.slice(1,3),16),g=parseInt(hex.slice(3,5),16),b=parseInt(hex.slice(5,7),16);return `rgb(${Math.min(255,Math.round(r+(255-r)*f))},${Math.min(255,Math.round(g+(255-g)*f))},${Math.min(255,Math.round(b+(255-b)*f))})`;}catch(e){return hex;}
+}
+
+// ════════════════════════════════════════════
+// CONTROLS
+// ════════════════════════════════════════════
+function showPanel(id,el){
+  document.querySelectorAll('.spanel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.stab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('panel-'+id).classList.add('active');
+  el.classList.add('active');
+}
+
+function setSource(src){
+  currentSource=src;
+  document.querySelectorAll('.car-source-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('src-'+src).classList.add('active');
+  const srow=document.getElementById('sample-cars-row');
+  srow.style.display=src==='sample'?'flex':'none';
+  render();
+}
+
+function selectSample(type,el){
+  currentCarType=type;currentSource='sample';
+  document.querySelectorAll('.sample-car-btn').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  document.querySelectorAll('.car-source-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('src-sample').classList.add('active');
+  render();
+}
+
+function loadPhoto(e){
+  const file=e.target.files[0];if(!file)return;
+  stopCamera();
+  const reader=new FileReader();
+  reader.onload=function(ev){
+    const img=new Image();
+    img.onload=function(){
+      userImage=img;currentSource='photo';
+      setSource('upload');
+      document.getElementById('sample-cars-row').style.display='none';
+      render();
+    };
+    img.src=ev.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function toggleCamera(){
+  if(cameraStream){stopCamera();return;}
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){alert('Browser mein camera support nahi!');return;}
+  navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:{ideal:1280},height:{ideal:720}},audio:false})
+    .then(stream=>{
+      cameraStream=stream;
+      currentSource='camera';
+      document.querySelectorAll('.car-source-btn').forEach(b=>b.classList.remove('active'));
+      document.getElementById('src-camera').classList.add('active');
+      document.getElementById('sample-cars-row').style.display='none';
+      document.getElementById('cam-controls').style.display='flex';
+      const vid=document.createElement('video');
+      vid.srcObject=stream;vid.autoplay=true;vid.muted=true;vid.playsInline=true;
+      vid.id='cam-video-el';vid.style.display='none';
+      document.body.appendChild(vid);
+      function drawCamera(){
+        if(!cameraStream){cancelAnimationFrame(cameraAnimFrame);return;}
+        ctx.clearRect(0,0,W,H);
+        ctx.save();ctx.scale(-1,1);ctx.drawImage(vid,-W,0,W,H);ctx.restore();
+        ctx.fillStyle='rgba(7,8,15,0.22)';ctx.fillRect(0,0,W,H);
+        drawModsAtPositions(W*carAnchors.fw.x,H*carAnchors.fw.y,W*carAnchors.rw.x,H*carAnchors.rw.y,H*0.16,W*0.06,W*0.94,H*0.3,H*0.38,H*0.1);
+        updateTags();
+        cameraAnimFrame=requestAnimationFrame(drawCamera);
+      }
+      vid.onloadedmetadata=()=>drawCamera();
+    })
+    .catch(err=>{alert('Camera permission de aur dubara try karo!\n'+err.message);});
+}
+
+function stopCamera(){
+  if(cameraStream){cameraStream.getTracks().forEach(t=>t.stop());cameraStream=null;}
+  cancelAnimationFrame(cameraAnimFrame);
+  const v=document.getElementById('cam-video-el');if(v)v.remove();
+  document.getElementById('cam-controls').style.display='none';
+  if(currentSource==='camera'){currentSource='sample';setSource('sample');}
+}
+
+function captureCamera(){
+  currentSource='camera-captured';stopCamera();render();
+}
+
+// ════════════════════════════════════════════
+// MOD SETTERS
+// ════════════════════════════════════════════
+function setRim(style,el){
+  S.rimStyle=style;
+  document.querySelectorAll('[id^="opt-rim-"]').forEach(o=>o.classList.remove('active'));
+  el.classList.add('active');render();updateSummary();
+}
+function setBodyKit(type,el){
+  S.bodyKit=type;
+  document.querySelectorAll('[id^="opt-bodykit-"]').forEach(o=>o.classList.remove('active'));
+  el.classList.add('active');render();updateSummary();
+}
+function setSpoiler(type,el){
+  S.spoiler=type;
+  document.querySelectorAll('[id^="opt-spoiler-"]').forEach(o=>o.classList.remove('active'));
+  el.classList.add('active');render();updateSummary();
+}
+function setExhaust(type,el){
+  S.exhaust=type;
+  document.querySelectorAll('[id^="opt-exhaust-"]').forEach(o=>o.classList.remove('active'));
+  el.classList.add('active');render();updateSummary();
+}
+function setTint(level,el){
+  S.tint=level;
+  document.querySelectorAll('[id^="opt-tint-"]').forEach(o=>o.classList.remove('active'));
+  el.classList.add('active');render();updateSummary();
+}
+function setUnderglow(color,el){
+  if(S.underglow===color){S.underglow='none';el.classList.remove('active');}
+  else{
+    S.underglow=color;
+    document.querySelectorAll('[id^="opt-underglow-"]').forEach(o=>o.classList.remove('active'));
+    el.classList.add('active');
+  }
+  render();updateSummary();
+}
+function toggleOpt(key,el,price){
+  const map={
+    'tire-perf':'tirPerf','tire-fat':'tireFat',
+    'hood-carbon':'hoodCarbon','hood-vented':'hoodVented',
+    'roof-rack':'roofRack','diffuser':'diffuser',
+    'brembo':'brembo','lowered':'lowered','coilover':'coilover',
+    'drl':'drl','angel':'angel','led-head':'ledHead','led-tail':'ledTail',
+    'smoked-tail':'smokedTail','fog':'fog','interior-rgb':'interiorRgb',
+    'indicator-led':'indicatorLed','stripe':'stripe','wrap':'wrap',
+    'ppf':'ppf','ceramic':'ceramic','air-filter':'airFilter',
+    'cold-intake':'coldIntake','turbo':'turbo','ecu':'ecu',
+    'intercooler':'intercooler','nos':'nos','alarm':'alarm','dashcam':'dashcam',
+    'seat-leather':'seatLeather','seat-sport':'seatSport','seat-racing':'seatRacing','seat-heated':'seatHeated',
+    'steer-sport':'steerSport','steer-carbon':'steerCarbon','steer-flat':'steerFlat','steer-nardi':'steerNardi',
+    'android-7':'android7','android-10':'android10','digital-dash':'digitalDash','hud':'hudDisplay',
+    'ambient-std':'ambientStd','ambient-rgb':'ambientRgb','roof-light':'roofLight','footwell-led':'footwellLed',
+    'audio-std':'audioStd','audio-sub':'audioSub','audio-premium':'audioPremium','amplifier':'amplifier',
+    'carbon-trim':'carbonTrim','wood-trim':'woodTrim','floor-mats':'floorMats','gear-knob':'gearKnob','pedals':'sportPedals','roll-cage':'rollCage',
+  };
+  const sk=map[key];if(!sk)return;
+  S[sk]=!S[sk];el.classList.toggle('active',S[sk]);
+  render();updateSummary();
+}
+
+// ════════════════════════════════════════════
+// PAINT
+// ════════════════════════════════════════════
+const COLORS=[
+  {c:'#cc3300'},{c:'#001a8c'},{c:'#0a0a0a'},{c:'#f5f5f5'},{c:'#666'},{c:'#1a5c1a'},
+  {c:'#880055'},{c:'#cc6600'},{c:'#003355'},{c:'#8b0000'},{c:'#2d4a1e'},{c:'#b8960c'},
+  {c:'#1a2a4a'},{c:'#4a1a2a'},{c:'#2a1a4a'},{c:'#1a4a3a'},{c:'#4a3a1a'},{c:'#3a4a1a'},
+];
+function initColors(){
+  const sw=document.getElementById('color-swatches');
+  COLORS.forEach((col,i)=>{
+    const d=document.createElement('div');d.className='csw'+(i===0?' active':'');
+    d.style.background=col.c;d.title=col.c;
+    d.onclick=()=>{document.querySelectorAll('.csw').forEach(s=>s.classList.remove('active'));d.classList.add('active');applyColor(col.c,true);};
+    sw.appendChild(d);
+  });
+}
+function applyColor(c,changed){
+  S.paintColor=c;if(changed)S.paintChanged=true;
+  document.getElementById('custom-color').value=c;
+  render();updateSummary();
+}
+function setFinish(f,el){
+  S.paintFinish=f;S.paintChanged=true;
+  document.querySelectorAll('.fin-btn').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');render();updateSummary();
+}
+
+// ════════════════════════════════════════════
+// SUMMARY & TOTAL
+// ════════════════════════════════════════════
+function calcTotal(){
+  let t=0;
+  const r=S.rimStyle;if(r!=='stock')t+=PRICES['rim-'+r]||0;
+  const bk=S.bodyKit;if(bk!=='none')t+=PRICES['bodykit-'+bk]||0;
+  const sp=S.spoiler;if(sp!=='none')t+=PRICES['spoiler-'+sp]||0;
+  const ex=S.exhaust;if(ex!=='stock')t+=PRICES['exhaust-'+ex]||0;
+  if(S.underglow!=='none')t+=PRICES.underglow;
+  if(S.tint===0.35)t+=PRICES['tint-light'];
+  else if(S.tint===0.6)t+=PRICES['tint-med'];
+  else if(S.tint===0.82)t+=PRICES['tint-dark'];
+  const bools=[['tireFat','tire-fat'],['tirPerf','tire-perf'],['brembo','brembo'],['lowered','lowered'],['coilover','coilover'],['hoodCarbon','hood-carbon'],['hoodVented','hood-vented'],['diffuser','diffuser'],['roofRack','roof-rack'],['drl','drl'],['angel','angel'],['ledHead','led-head'],['ledTail','led-tail'],['smokedTail','smoked-tail'],['fog','fog'],['interiorRgb','interior-rgb'],['indicatorLed','indicator-led'],['stripe','stripe'],['wrap','wrap'],['ppf','ppf'],['ceramic','ceramic'],['airFilter','air-filter'],['coldIntake','cold-intake'],['turbo','turbo'],['ecu','ecu'],['intercooler','intercooler'],['nos','nos'],['alarm','alarm'],['dashcam','dashcam'],
+    ['seatLeather','seat-leather'],['seatSport','seat-sport'],['seatRacing','seat-racing'],['seatHeated','seat-heated'],
+    ['steerSport','steer-sport'],['steerCarbon','steer-carbon'],['steerFlat','steer-flat'],['steerNardi','steer-nardi'],
+    ['android7','android-7'],['android10','android-10'],['digitalDash','digital-dash'],['hudDisplay','hud'],
+    ['ambientStd','ambient-std'],['ambientRgb','ambient-rgb'],['roofLight','roof-light'],['footwellLed','footwell-led'],
+    ['audioStd','audio-std'],['audioSub','audio-sub'],['audioPremium','audio-premium'],['amplifier','amplifier'],
+    ['carbonTrim','carbon-trim'],['woodTrim','wood-trim'],['floorMats','floor-mats'],['gearKnob','gear-knob'],['sportPedals','pedals'],['rollCage','roll-cage'],
+  ];
+  bools.forEach(([sk,pk])=>{if(S[sk])t+=PRICES[pk]||0;});
+  if(S.paintChanged)t+=PRICES.paint;
+  return t;
+}
+
+function updateSummary(){
+  const total=calcTotal();
+  const fmt=n=>'Rs. '+n.toLocaleString('en-PK');
+  document.getElementById('sidebar-total').textContent=fmt(total);
+  document.getElementById('rp-total').textContent=fmt(total);
+
+  // Build summary items
+  const items=[];
+  if(S.paintChanged)items.push(['🎨 Custom Paint ('+S.paintFinish+')',PRICES.paint]);
+  if(S.rimStyle!=='stock')items.push(['⚙️ Rims — '+{sport:'Sport 17"',racing:'Racing 18"',luxury:'Luxury 19"',mesh:'Mesh 18"',forged:'Forged 20"'}[S.rimStyle],PRICES['rim-'+S.rimStyle]]);
+  if(S.bodyKit!=='none')items.push(['🏎️ Body Kit — '+{std:'Basic',full:'Full',wide:'Wide Body'}[S.bodyKit],PRICES['bodykit-'+S.bodyKit]]);
+  if(S.spoiler!=='none')items.push(['🏁 Spoiler — '+{lip:'Lip',sport:'Sport Wing',gt:'GT Wing'}[S.spoiler],PRICES['spoiler-'+S.spoiler]]);
+  if(S.exhaust!=='stock')items.push(['💨 Exhaust — '+{single:'Cat-Back',dual:'Dual Sport',quad:'Race Quad'}[S.exhaust],PRICES['exhaust-'+S.exhaust]]);
+  if(S.underglow!=='none')items.push(['🌈 Under Glow — '+S.underglow,PRICES.underglow]);
+  if(S.tint>0)items.push(['🪟 Window Tint',S.tint===0.35?6000:S.tint===0.6?8000:10000]);
+  const boolLabels=[['tireFat','🛞 Wide Tires','tire-fat'],['tirPerf','🛞 Perf Tires','tire-perf'],['brembo','🛑 Brembo Brakes','brembo'],['lowered','⬇️ Lowered Susp','lowered'],['coilover','🔩 Coilovers','coilover'],['hoodCarbon','🖤 Carbon Hood','hood-carbon'],['hoodVented','🌬️ Vented Hood','hood-vented'],['diffuser','🌀 Diffuser','diffuser'],['roofRack','📦 Roof Rack','roof-rack'],['drl','💡 DRL Strips','drl'],['angel','👁️ Angel Eyes','angel'],['ledHead','🔦 LED Headlights','led-head'],['ledTail','🔴 LED Taillights','led-tail'],['smokedTail','⬛ Smoked Tails','smoked-tail'],['fog','🟡 Fog Lights','fog'],['interiorRgb','🌈 Interior RGB','interior-rgb'],['indicatorLed','🟠 LED Indicators','indicator-led'],['stripe','🏁 Racing Stripe','stripe'],['wrap','🎨 Vinyl Wrap','wrap'],['ppf','🛡️ PPF Film','ppf'],['ceramic','✨ Ceramic Coat','ceramic'],['airFilter','🌀 Air Filter','air-filter'],['coldIntake','❄️ Cold Intake','cold-intake'],['turbo','⚡ Turbo Kit','turbo'],['ecu','🧠 ECU Tune','ecu'],['intercooler','🧊 Intercooler','intercooler'],['nos','🔵 NOS Kit','nos'],['alarm','🔔 Smart Alarm','alarm'],['dashcam','📸 Dash Cam 4K','dashcam'],
+    ['seatLeather','🪑 Leather Seats','seat-leather'],['seatSport','🏎️ Sport Seats','seat-sport'],['seatRacing','🏆 Racing Seats','seat-racing'],['seatHeated','🔥 Heated Seats','seat-heated'],
+    ['steerSport','🎮 Sport Steering','steer-sport'],['steerCarbon','🖤 Carbon Wheel','steer-carbon'],['steerFlat','⬤ Flat Bottom','steer-flat'],['steerNardi','🔵 Nardi Wheel','steer-nardi'],
+    ['android7','📱 Android 7"','android-7'],['android10','📺 Android 10"','android-10'],['digitalDash','📊 Digital Cluster','digital-dash'],['hudDisplay','🔭 HUD Display','hud'],
+    ['ambientStd','💡 Ambient Light','ambient-std'],['ambientRgb','🌈 RGB Ambient','ambient-rgb'],['roofLight','🌟 Roof LED Stars','roof-light'],['footwellLed','👣 Footwell LEDs','footwell-led'],
+    ['audioStd','🔊 Sound System','audio-std'],['audioSub','🎵 Subwoofer','audio-sub'],['audioPremium','🎼 Premium Audio','audio-premium'],['amplifier','📻 Amplifier','amplifier'],
+    ['carbonTrim','🖤 Carbon Trim','carbon-trim'],['woodTrim','🪵 Wood Trim','wood-trim'],['floorMats','🟫 3D Floor Mats','floor-mats'],['gearKnob','🎯 Sport Gear Knob','gear-knob'],['sportPedals','🦶 Sport Pedals','pedals'],['rollCage','🔗 Roll Cage','roll-cage'],
+  ];
+  boolLabels.forEach(([sk,label,pk])=>{if(S[sk])items.push([label,PRICES[pk]||0]);});
+
+  document.getElementById('mod-count').textContent=items.length+' mods';
+
+  const scroll=document.getElementById('rp-scroll');
+  if(!items.length){
+    scroll.innerHTML='<div style="color:var(--muted);font-size:0.72em;text-align:center;padding:20px 0;">Koi modification select nahi ki abhi</div>';
+    return;
+  }
+  scroll.innerHTML=items.map(([n,p])=>`<div class="summary-item"><span class="si-name">${n}</span><span class="si-price">${fmt(p)}</span></div>`).join('');
+}
+
+function updateTags(){
+  const tags=[];
+  if(S.rimStyle!=='stock')tags.push({sport:'SPORT RIMS',racing:'RACING RIMS',luxury:'LUXURY RIMS',mesh:'MESH RIMS',forged:'FORGED RIMS'}[S.rimStyle]);
+  if(S.bodyKit!=='none')tags.push({std:'BODY KIT',full:'FULL KIT',wide:'WIDE BODY'}[S.bodyKit]);
+  if(S.spoiler!=='none')tags.push({lip:'LIP SPOILER',sport:'SPORT WING',gt:'GT WING'}[S.spoiler]);
+  if(S.exhaust!=='stock')tags.push('EXHAUST');
+  if(S.underglow!=='none')tags.push('UNDER GLOW');
+  if(S.tint>0)tags.push('TINT');
+  if(S.hoodCarbon)tags.push('CARBON HOOD');
+  if(S.brembo)tags.push('BREMBO');
+  if(S.turbo)tags.push('TURBO');
+  if(S.paintChanged)tags.push('CUSTOM PAINT');
+  const box=document.getElementById('mod-tags');
+  box.innerHTML=tags.map(t=>`<div class="mod-tag">${t}</div>`).join('');
+}
+
+// ════════════════════════════════════════════
+// BUDGET CALCULATOR
+// ════════════════════════════════════════════
+const BPARTS=[
+  {n:'Window Tint',p:8000,cat:'looks'},{n:'DRL Strips',p:12000,cat:'looks'},
+  {n:'Lip Spoiler',p:12000,cat:'looks'},{n:'Fog Lights',p:10000,cat:'looks'},
+  {n:'Sport Rims 17"',p:35000,cat:'looks'},{n:'Under Glow',p:15000,cat:'looks'},
+  {n:'Body Kit Basic',p:35000,cat:'looks'},{n:'Angel Eyes',p:18000,cat:'looks'},
+  {n:'LED Taillights',p:20000,cat:'looks'},{n:'Racing Stripe',p:8000,cat:'looks'},
+  {n:'Carbon Hood',p:45000,cat:'looks'},{n:'Sport Wing',p:25000,cat:'looks'},
+  {n:'LED Headlights',p:25000,cat:'looks'},{n:'Racing Rims 18"',p:55000,cat:'looks'},
+  {n:'Wide Body Kit',p:95000,cat:'looks'},{n:'GT Wing',p:45000,cat:'looks'},
+  {n:'Cat-Back Exhaust',p:30000,cat:'speed'},{n:'Sport Exhaust',p:45000,cat:'speed'},
+  {n:'Air Filter',p:8000,cat:'speed'},{n:'Cold Air Intake',p:18000,cat:'speed'},
+  {n:'ECU Stage 1',p:25000,cat:'speed'},{n:'Race Exhaust',p:70000,cat:'speed'},
+  {n:'Lowering Kit',p:35000,cat:'speed'},{n:'Brembo Brakes',p:55000,cat:'speed'},
+  {n:'Turbo Kit Stage 1',p:95000,cat:'speed'},{n:'Intercooler',p:45000,cat:'speed'},
+  {n:'Dash Cam 4K',p:18000,cat:'protect'},{n:'Smart Alarm',p:22000,cat:'protect'},
+  {n:'PPF Partial',p:20000,cat:'protect'},{n:'Ceramic Coat',p:18000,cat:'protect'},
+  {n:'PPF Full Body',p:45000,cat:'protect'},{n:'Performance Tires',p:25000,cat:'protect'},
+];
+function setPri(p,el){budgetPriority=p;document.querySelectorAll('.pri-btn').forEach(b=>b.classList.remove('active'));el.classList.add('active');}
+function calcBudget(){
+  const budget=parseInt(document.getElementById('budget-val').value)||0;
+  if(budget<5000){alert('Minimum Rs. 5,000 dalo!');return;}
+  const catMap={balanced:null,looks:'looks',speed:'speed',protect:'protect'};
+  const f=catMap[budgetPriority];
+  let pool=f?BPARTS.filter(p=>p.cat===f):BPARTS;
+  pool=[...pool].sort((a,b)=>a.p-b.p);
+  let rem=budget,chosen=[];
+  for(const p of pool){if(rem<=0)break;if(p.p<=rem){chosen.push(p);rem-=p.p;}}
+  budgetSuggested=chosen;
+  const spent=budget-rem,pct=Math.min(100,Math.round(spent/budget*100));
+  document.getElementById('budget-result').style.display='block';
+  document.getElementById('bpct-label').textContent=`Rs. ${spent.toLocaleString('en-PK')} / Rs. ${budget.toLocaleString('en-PK')} (${pct}%)`;
+  const fill=document.getElementById('budget-fill');fill.style.width=pct+'%';fill.style.background=pct>80?'#00e676':pct>50?'#f39c12':'#ff6b00';
+  const box=document.getElementById('budget-items');
+  box.innerHTML=chosen.length
+    ?chosen.map(p=>`<div class="b-result-item"><span>${p.n}</span><span>Rs. ${p.p.toLocaleString('en-PK')}</span></div>`).join('')+`<div class="b-result-item" style="border-top:1px solid var(--border2);margin-top:4px;"><span style="color:var(--text);font-weight:700;">Total</span><span style="color:var(--green)">Rs. ${spent.toLocaleString('en-PK')}</span></div>`
+    :'<p style="color:var(--muted);font-size:0.75em;padding:8px 0">Budget bohat kam — Rs. 15K+ try karo</p>';
+}
+function applyBudgetMods(){
+  if(!budgetSuggested.length)return;
+  alert(`✅ ${budgetSuggested.length} modifications notepad mein add ho gayi!\nSummary mein dekho.`);
+}
+
+// ════════════════════════════════════════════
+// ORDER
+// ════════════════════════════════════════════
+function placeOrder(){
+  const total=calcTotal();
+  const items=[];
+  if(S.rimStyle!=='stock')items.push('Rims: '+S.rimStyle);
+  if(S.bodyKit!=='none')items.push('Body Kit: '+S.bodyKit);
+  if(S.spoiler!=='none')items.push('Spoiler: '+S.spoiler);
+  if(S.exhaust!=='stock')items.push('Exhaust: '+S.exhaust);
+  if(S.paintChanged)items.push('Custom Paint ('+S.paintFinish+')');
+  if(S.turbo)items.push('Turbo Kit');
+  if(S.brembo)items.push('Brembo Brakes');
+  const msg=`*ModX Motors — Modification Order*\n\nCar: ${currentCarType.toUpperCase()}\n\nSelected Mods:\n${items.map(i=>'• '+i).join('\n')||'Custom selection'}\n\n*Total Estimate: Rs. ${total.toLocaleString('en-PK')}*\n\nPlease appointment confirm karen!`;
+  window.open('https://wa.me/923047069960?text='+encodeURIComponent(msg),'_blank');
+}
+function resetAll(){
+  if(!confirm('Sab mods reset ho jaayengi. Sure ho?'))return;
+  Object.keys(S).forEach(k=>{
+    if(typeof S[k]==='boolean')S[k]=false;
+    else if(k==='rimStyle')S[k]='stock';
+    else if(k==='bodyKit')S[k]='none';
+    else if(k==='spoiler')S[k]='none';
+    else if(k==='exhaust')S[k]='stock';
+    else if(k==='underglow')S[k]='none';
+    else if(k==='tint')S[k]=0;
+    else if(k==='paintColor')S[k]='#cc3300';
+    else if(k==='paintFinish')S[k]='solid';
+  });
+  document.querySelectorAll('.mopt').forEach(o=>o.classList.remove('active'));
+  document.querySelectorAll('.fin-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelector('.fin-btn').classList.add('active');
+  document.getElementById('opt-rim-stock').classList.add('active');
+  document.getElementById('opt-bodykit-none').classList.add('active');
+  document.getElementById('opt-spoiler-none').classList.add('active');
+  document.getElementById('opt-exhaust-stock').classList.add('active');
+  document.getElementById('opt-tint-none').classList.add('active');
+  document.querySelectorAll('.csw').forEach((s,i)=>{s.classList.toggle('active',i===0);});
+  render();updateSummary();
+}
+
+// ════════════════════════════════════════════
+// INIT
+// ════════════════════════════════════════════
+window.addEventListener('load',()=>{
+  initColors();
+  resizeCanvas();
+  window.addEventListener('resize',()=>{
+    clearTimeout(window._rt);
+    window._rt=setTimeout(resizeCanvas,120);
+  });
+  // Initial default active states
+  document.getElementById('opt-rim-stock').classList.add('active');
+  document.getElementById('opt-bodykit-none').classList.add('active');
+  document.getElementById('opt-
